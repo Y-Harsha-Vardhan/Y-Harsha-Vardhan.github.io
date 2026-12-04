@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SAT-Based Puzzle Solvers — Sudoku and Sokoban encoded as Boolean satisfiability problems using PySAT (Glucose3 / g3) at IIT Bombay (CS228)." />
+  <meta name="description" content="SAT-Based Puzzle Solvers: Sudoku and Sokoban encoded as Boolean satisfiability problems using PySAT (Glucose3 / g3) at IIT Bombay (CS228)." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>SAT-Based Puzzle Solvers — Harsha Vardhan</title>
+  <title>SAT-Based Puzzle Solvers | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,10 +49,10 @@
     <span class="writeup-eyebrow">CS228 · Logic in Computer Science</span>
     <h1>SAT-Based Puzzle Solvers</h1>
     <p class="writeup-lede">
-      Two puzzles reduced to Boolean satisfiability and solved with off-the-shelf SAT
-      solvers via <code>PySAT</code>: Sudoku (9×9) and Sokoban (parameterised grid).
-      The exercise is in the <em>encoding</em> — once the puzzle is a CNF formula, the
-      solver does all the search.
+      Two puzzles reduced to Boolean satisfiability and solved with SAT solvers via
+      <code>PySAT</code>: Sudoku (9×9) and Sokoban (parameterised grid). Most of the work
+      is in the <em>encoding</em>: once the puzzle is a CNF formula, the solver handles
+      the search.
     </p>
     <dl class="writeup-spec">
       <dt>Timeline</dt>
@@ -62,7 +62,7 @@
       <dt>Language</dt>
       <dd>Python 3 · ~1,580 LOC across the CS228 assignments</dd>
       <dt>Stack</dt>
-      <dd><code>PySAT</code> — <code>CNF()</code> + <code>Solver(name='glucose3')</code> · <code>tester.py</code> / <code>test.py</code> harnesses</dd>
+      <dd><code>PySAT</code>: <code>CNF()</code> + <code>Solver(name='glucose3')</code> · <code>tester.py</code> / <code>test.py</code> harnesses</dd>
       <dt>Scope</dt>
       <dd>Q1 Sudoku (729 vars) · Q2 Sokoban (time-indexed planning) · 6 clause families</dd>
       <dt>Repo</dt>
@@ -70,32 +70,29 @@
     </dl>
 
     <div class="writeup-body">
-      <h2>Q1 — Sudoku as SAT</h2>
+      <h2>Q1: Sudoku as SAT</h2>
       <p>
-        The 9×9 board needs <strong>729 Boolean variables</strong> — one per
-        <code>(row, col, digit)</code> triple — with the mapping
-        <code>id = 100·i + 10·j + k</code> for readability. From there the constraints write
-        themselves:
+        The 9×9 board uses <strong>729 Boolean variables</strong>, one per
+        <code>(row, col, digit)</code> triple, mapped as
+        <code>id = 100·i + 10·j + k</code> for readability. The constraints follow directly:
       </p>
       <ul>
-        <li><strong>Cell coverage &amp; uniqueness</strong> — each cell holds exactly one digit.</li>
-        <li><strong>Row, column, and 3×3 subgrid</strong> — each digit appears at least once
+        <li><strong>Cell coverage &amp; uniqueness:</strong> each cell holds exactly one digit.</li>
+        <li><strong>Row, column, and 3×3 subgrid:</strong> each digit appears at least once
             and at most once in each.</li>
-        <li><strong>Given clues</strong> — every pre-filled cell becomes a unit clause that
+        <li><strong>Given clues:</strong> every pre-filled cell becomes a unit clause that
             pins its variable to <code>true</code>.</li>
       </ul>
       <p>
-        Strictly, the "at most one" clauses are <em>logically redundant</em> — they're
-        implied by "at least one" plus the cell-uniqueness constraint via pigeonhole. They
-        were added anyway because <strong>helping the solver beats being elegant</strong>:
-        redundant constraints prune the search tree faster. Solved with
-        <code>Solver(name='glucose3')</code>.
+        Strictly speaking, the "at most one" clauses are logically redundant since they are
+        implied by "at least one" plus cell uniqueness. I kept them anyway because redundant
+        constraints help <code>Solver(name='glucose3')</code> prune the search tree faster.
       </p>
 
-      <h2>Q2 — Sokoban as SAT</h2>
+      <h2>Q2: Sokoban as SAT</h2>
       <p>
-        Sokoban is a planning problem: push boxes onto goal tiles without pulling, without
-        squeezing into corners. Encoding it requires <em>time</em> as a dimension.
+        Sokoban is a planning problem: push boxes onto goal tiles without pulling or
+        getting stuck in corners. Encoding it requires adding <em>time</em> as a dimension.
       </p>
       <p>
         State variables are time-indexed:
@@ -104,32 +101,30 @@
         clauses:
       </p>
       <ul>
-        <li><strong>Initial state</strong> — player and boxes start at their given cells.</li>
-        <li><strong>Player movement</strong> — at step <code>t</code>, the player moves to
-            an adjacent free cell, with action-precondition constraints.</li>
-        <li><strong>Box pushing</strong> — a box moves only when the player walks into it
+        <li><strong>Initial state:</strong> player and boxes start at their given cells.</li>
+        <li><strong>Player movement:</strong> at step <code>t</code>, the player moves to
+            an adjacent free cell, subject to action-precondition constraints.</li>
+        <li><strong>Box pushing:</strong> a box moves only when the player walks into it
             and the cell behind is free.</li>
-        <li><strong>Non-overlap</strong> — no two boxes in one cell; no player/box/wall
+        <li><strong>Non-overlap:</strong> no two boxes in one cell; no player/box/wall
             overlap.</li>
-        <li><strong>Goal conditions</strong> — every goal tile holds a box at step
+        <li><strong>Goal conditions:</strong> every goal tile holds a box at step
             <code>T</code>.</li>
-        <li><strong>Uniqueness / existence</strong> — the player is in exactly one cell at
-            each step; each box has exactly one position.</li>
+        <li><strong>Uniqueness / existence:</strong> the player is in exactly one cell at
+            each step, and each box has exactly one position.</li>
       </ul>
       <p>
-        Solved with <code>Solver(name='g3')</code>. The interesting engineering was the
-        variable-ID arithmetic — assigning each
-        <code>(entity, position, time)</code> tuple a globally unique positive integer
-        without collisions across the player and box variable spaces.
+        Solved with <code>Solver(name='g3')</code>. The trickiest part was the variable-ID
+        mapping: assigning each <code>(entity, position, time)</code> tuple a unique
+        positive integer without collisions between the player and box variable spaces.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        Two lessons. First: <strong>declarative encoding makes the essence of the problem
-        visible</strong> in a way procedural search doesn't — every constraint is named, and
-        the solver tells you when you've under-specified the problem. Second: redundant
-        clauses that look like noise to a human are often <em>load-bearing</em> for the
-        solver. Logical minimality and search-tree minimality point in different directions.
+        Writing declarative encodings forces every constraint to be explicit, so the solver
+        immediately exposes any edge case you missed. It also showed that logical
+        minimality and search speed are different goals: redundant clauses often speed up
+        unit propagation significantly.
       </p>
     </div>
 

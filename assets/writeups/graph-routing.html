@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Graph-Based Routing System — a 3-phase C++ simulation of navigation and delivery logistics: dynamic Dijkstra, simplified Yen's K-shortest paths, and TSP via Large Neighborhood Search." />
+  <meta name="description" content="Graph-Based Routing System: a 3-phase C++ simulation of navigation and delivery logistics: dynamic Dijkstra, simplified Yen's K-shortest paths, and TSP via Large Neighborhood Search." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Graph-Based Routing System — Harsha Vardhan</title>
+  <title>Graph-Based Routing System | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,10 +49,9 @@
     <span class="writeup-eyebrow">CS293 · Data Structures &amp; Algorithms Lab</span>
     <h1>Graph-Based Routing System</h1>
     <p class="writeup-lede">
-      A three-phase C++ simulation of real-world routing — inspired by Google Maps, Ola,
-      and Zomato — built across dynamic graph queries, K-shortest-paths with speed/accuracy
-      trade-offs, and TSP-variant delivery scheduling. Team project with Rishi Vardhan
-      Majji.
+      A three-phase C++ simulation of real-world routing (inspired by Google Maps, Ola,
+      and Zomato) covering dynamic graph queries, K-shortest-paths with speed/accuracy
+      trade-offs, and TSP-variant delivery scheduling. Built with Rishi Vardhan Majji.
     </p>
 
     <dl class="writeup-spec">
@@ -73,76 +72,75 @@
     </dl>
 
     <div class="writeup-body">
-      <h2>Phase 1 — Dynamic graph &amp; core queries</h2>
+      <h2>Phase 1: Dynamic graph &amp; core queries</h2>
       <p>
-        Foundations: a Dijkstra implementation that respects <strong>time-dependent edge
-        costs</strong> via 96-slot daily speed profiles (15-minute resolution traffic
-        simulation), and two KNN strategies — Euclidean with a grid-based spatial index, and
-        shortest-path KNN that early-terminates an expanding Dijkstra.
+        A Dijkstra implementation that supports <strong>time-dependent edge costs</strong>
+        via 96-slot daily speed profiles (15-minute resolution traffic simulation), plus
+        two KNN strategies: Euclidean with a grid-based spatial index, and shortest-path
+        KNN that early-terminates an expanding Dijkstra.
       </p>
       <ul>
         <li>Adjacency list as <code>vector&lt;vector&lt;AdjEdge&gt;&gt;</code> for cache
             locality.</li>
         <li>Dynamic <code>remove_edge</code> / <code>modify_edge</code> in O(1) via a
             precomputed <code>edgePos</code> reverse map.</li>
-        <li>Constraint support — forbidden nodes, restricted road types — handled
-            in-loop without changing the core algorithm.</li>
+        <li>Constraint support (forbidden nodes and restricted road types) handled inside
+            the search loop without changing the core algorithm.</li>
       </ul>
 
-      <h2>Phase 2 — K-shortest paths, exact and approximate</h2>
+      <h2>Phase 2: K-shortest paths, exact and approximate</h2>
       <p>
         A simplified <strong>Yen's algorithm</strong> for exact <code>K</code>-shortest
-        paths, with spur-node generation backed by bidirectional A*. The simplification:
-        per spur node, suppress only the immediate prefix-edge rather than all conflicting
-        edges — fewer book-keeping correctness concerns, slightly more candidate paths to
-        deduplicate, faster in practice.
+        paths, with spur-node generation backed by bidirectional A*. At each spur node, we
+        suppress only the immediate prefix edge rather than all conflicting edges, which
+        simplifies bookkeeping and runs faster in practice despite needing slightly more
+        path deduplication.
       </p>
       <p>
-        The interesting addition is the <strong>heuristic K-shortest variant</strong>: rather
-        than purely shortest, candidates are scored by a composite
+        We also added a <strong>heuristic K-shortest variant</strong> where candidates are
+        scored by a composite objective:
       </p>
       <ul>
         <li><code>W<sub>len</sub> · path_length + W<sub>div</sub> · (overlap_penalty ×
             distance_penalty)</code></li>
       </ul>
       <p>
-        targeting <strong>diverse alternatives</strong> within a 20–80% overlap band — i.e.
-        the Google-Maps-style "here are three different ways to get there." Runs under a
-        strict 5–15 second time budget; an approximate mode hits the same answers within
-        5–15% error with a 10–20× speedup via aggressive Dijkstra pruning.
+        targeting <strong>diverse alternatives</strong> within a 20–80% overlap band (similar
+        to route alternatives in navigation apps). It runs under a 5–15 second time budget,
+        and an approximate mode stays within 5–15% error at a 10–20× speedup via aggressive
+        Dijkstra pruning.
       </p>
 
-      <h2>Phase 3 — Delivery scheduling (TSP variant)</h2>
+      <h2>Phase 3: Delivery scheduling (TSP variant)</h2>
       <p>
-        The hardest phase: a vehicle-routing problem with multiple orders, pickup/dropoff
-        pairs, and <em>dynamic disruptions</em> (driver accidents, order cancellations,
-        priority re-shuffles). Classical heuristics — nearest-neighbour, sweep,
-        Clarke-Wright, parallel cheapest insertion — handled the static case well but
-        crumbled under disruptions.
+        A vehicle-routing problem with multiple orders, pickup/dropoff pairs, and
+        <em>dynamic disruptions</em> (driver accidents, order cancellations, and priority
+        changes). Classical heuristics like nearest-neighbour, sweep, Clarke-Wright, and
+        parallel cheapest insertion worked well on static inputs but degraded quickly when
+        disruptions hit.
       </p>
       <p>
-        The simulation itself is deterministic so results are reproducible: cooking time is
-        <code>id mod 15</code> minutes, cancellations land on every 20th order
-        (≈5%), priority flags on every 10th (≈10%), drivers travel at an assumed
-        <strong>17 m/s</strong> (~60 km/h), and an accident scenario fires at <code>t = 0</code>.
-        Initial driver assignment uses K-means-style clustering around depots before
-        per-driver routing kicks in.
+        The simulation is deterministic for reproducibility: cooking time is
+        <code>id mod 15</code> minutes, cancellations hit every 20th order (≈5%), priority
+        flags hit every 10th (≈10%), drivers travel at <strong>17 m/s</strong> (~60 km/h),
+        and an accident scenario fires at <code>t = 0</code>. Initial driver assignment
+        uses K-means-style clustering around depots before per-driver routing begins.
       </p>
       <p>
-        The final solver is <strong>Large Neighborhood Search</strong> with a
+        The final solver uses <strong>Large Neighborhood Search</strong> with a
         ruin-and-recreate operator:
       </p>
       <ul>
-        <li><strong>Ruin</strong> — remove 15–20% of orders (as full pickup-dropoff pairs)
+        <li><strong>Ruin:</strong> remove 15–20% of orders (as full pickup-dropoff pairs)
             from the current route.</li>
-        <li><strong>Recreate</strong> — re-insert via parallel cheapest insertion, sorted
-            by order price so high-value orders claim the best slots.</li>
-        <li><strong>Disruption hooks</strong> — driver failure triggers a full-route ruin;
+        <li><strong>Recreate:</strong> re-insert via parallel cheapest insertion, sorted by
+            order price so high-value orders claim the best slots.</li>
+        <li><strong>Disruption hooks:</strong> driver failure triggers a full-route ruin;
             order cancellation triggers a targeted removal.</li>
       </ul>
       <p>
-        Initial construction is <code>O(N²)</code>; LNS iterations are <code>O(K·N)</code>.
-        Completes within the 15-second budget on graphs up to ~5000 nodes.
+        Initial construction is <code>O(N²)</code> and LNS iterations are <code>O(K·N)</code>,
+        completing within the 15-second budget on graphs up to ~5000 nodes.
       </p>
 
       <h2>I/O &amp; build</h2>
@@ -152,14 +150,11 @@
         Make target, with exception guards around per-query handling.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        The Phase 3 work shifted how I think about optimisation problems. Classical
-        heuristics give a strong static-case answer, but the real complexity is
-        <em>robustness under change</em> — disruptions arrive and the schedule needs to
-        survive them. <strong>Ruin-and-recreate</strong> turned out to be the cleanest
-        framework: it gives you escape from local minima for free, and it composes
-        naturally with arbitrary disruption events.
+        Phase 3 showed the gap between static heuristics and dynamic routing.
+        <strong>Ruin-and-recreate</strong> worked best because it escapes local minima
+        naturally and handles arbitrary disruption events without special-case logic.
       </p>
     </div>
 

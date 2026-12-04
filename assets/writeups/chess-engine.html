@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Strategos — a C++ chess engine combining a Polyglot opening book with alpha-beta search, transposition tables, and phase-aware evaluation." />
+  <meta name="description" content="Strategos: a C++ chess engine combining a Polyglot opening book with alpha-beta search, transposition tables, and phase-aware evaluation." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Strategos — AI Chess Engine — Harsha Vardhan</title>
+  <title>Strategos: AI Chess Engine | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +47,7 @@
 
   <main class="writeup">
     <span class="writeup-eyebrow">Summer of Code · Queen's Gambit</span>
-    <h1>Strategos — AI Chess Engine</h1>
+    <h1>Strategos: AI Chess Engine</h1>
     <p class="writeup-lede">
       A C++ chess engine that plays full games through a CLI. It pulls from a Polyglot
       opening book for the first ~25 moves, then hands off to an alpha-beta search with a
@@ -63,7 +63,7 @@
       <dt>Search</dt>
       <dd>Iterative deepening · alpha-beta · transposition table · MVV-LVA</dd>
       <dt>Built on</dt>
-      <dd><code>disservin/chess-library</code> v0.6.51 — bitboards, magic-bitboard sliders, FEN, movegen</dd>
+      <dd><code>disservin/chess-library</code> v0.6.51 (bitboards, magic-bitboard sliders, FEN, movegen)</dd>
       <dt>Repo</dt>
       <dd><a href="https://github.com/Y-Harsha-Vardhan/AI-Chess-Bot" target="_blank" rel="noopener noreferrer">github.com/Y-Harsha-Vardhan/AI-Chess-Bot</a></dd>
     </dl>
@@ -72,37 +72,36 @@
       <h2>What I built, what I built on</h2>
       <p>
         Move generation, magic-bitboard sliders, FEN parsing, and the board representation
-        come from the <code>disservin/chess-library</code> (v0.6.51, ~4.4k LOC of header-only
-        C++). That left the part I actually wanted to write: the search, the evaluation, the
-        opening-book reader, and the move-ordering heuristics — the parts that determine
-        how the engine <em>plays</em>, not how it represents a board.
+        come from <code>disservin/chess-library</code> (v0.6.51, ~4.4k LOC of header-only
+        C++). That left the parts that actually determine how the engine <em>plays</em>:
+        search, evaluation, the opening-book reader, and move-ordering heuristics.
       </p>
       <p>
-        The project also opens with a week of game-theory groundwork — small C++ and Python
+        The project also starts with a week of game-theory exercises: small C++ and Python
         solvers for <strong>Nim</strong> (Sprague–Grundy / Nim-sum), <strong>Chomp</strong>,
         <strong>Pawnscape</strong>, and a "greedy or not" puzzle. None of that code ships
-        with the engine, but the framing — minimax, zero-sum, value of a position — carries
-        directly into what comes next.
+        with the engine, though the minimax and zero-sum concepts carry directly into the
+        chess search.
       </p>
 
       <h2>How it picks a move</h2>
       <p>
         The engine runs <strong>iterative deepening</strong> with alpha-beta pruning,
-        escalating from depth 1 up to a hard cap of 32. Time budget is 15 seconds for the
-        first move out of the opening book and 8 seconds thereafter — so the engine
-        always returns a legal move even if the deeper search gets cut off.
+        escalating from depth 1 up to a hard cap of 32. The time budget is 15 seconds for
+        the first move out of the opening book and 8 seconds thereafter, so the engine
+        always returns a legal move even if a deeper search gets cut off.
       </p>
       <p>
-        Move ordering is the single biggest determinant of how much pruning the alpha-beta
-        actually does. The engine orders candidate moves in tiers:
+        Move ordering is the main factor in how much pruning alpha-beta actually achieves.
+        Candidate moves are ordered in tiers:
       </p>
       <ul>
-        <li><strong>Hash move</strong> — the best move from the transposition table for this
-            position, if it exists (score <code>10000</code>).</li>
-        <li><strong>Captures</strong>, ranked by <strong>MVV-LVA</strong> — most-valuable-victim,
-            least-valuable-attacker — so a pawn taking a queen comes before a queen taking a
-            pawn.</li>
-        <li><strong>Killer moves</strong> — two slots per ply, holding moves that recently
+        <li><strong>Hash move:</strong> the best move from the transposition table for this
+            position, if one exists (score <code>10000</code>).</li>
+        <li><strong>Captures</strong>, ranked by <strong>MVV-LVA</strong> (most-valuable-victim,
+            least-valuable-attacker), so a pawn taking a queen is searched before a queen
+            taking a pawn.</li>
+        <li><strong>Killer moves:</strong> two slots per ply holding moves that recently
             caused a beta-cutoff at a sibling node.</li>
         <li>Everything else, in generation order.</li>
       </ul>
@@ -110,46 +109,41 @@
       <h2>Evaluation</h2>
       <p>
         The evaluator combines weighted material (Pawn 100, Knight 300, Bishop 320, Rook
-        500, Queen 900) with <strong>piece-square tables</strong> that reward good squares
-        per piece type. The interesting part is the <em>king</em>: two separate tables, one
-        for the middlegame (defensive, tucked away from the centre) and one for the endgame
-        (aggressive, marching to the centre). The endgame detection switches between them
-        based on remaining material — a small detail that changes how the engine plays late
-        in a game.
+        500, Queen 900) with <strong>piece-square tables</strong> that reward strong squares
+        per piece type. The <em>king</em> has two separate tables: one for the middlegame
+        (tucked away from the centre) and one for the endgame (marching toward the centre).
+        Switching between them based on remaining material noticeably improves endgame play.
       </p>
 
       <h2>Transposition table</h2>
       <p>
         Positions are hashed with Zobrist keys. Each TT entry stores the best move, score,
-        search depth, and a flag — exact, lower-bound, or upper-bound — that records what
-        kind of cutoff produced it. Subsequent searches that reach the same position re-use
-        the entry to prune entire subtrees and to seed move ordering with the hash move.
+        search depth, and a flag (exact, lower-bound, or upper-bound) recording what kind
+        of cutoff produced it. Later searches that hit the same position reuse the entry to
+        prune subtrees and seed move ordering with the hash move.
       </p>
 
       <h2>Opening book</h2>
       <p>
-        For the first few dozen moves the engine reads from <code>Titans.bin</code>, a
-        Polyglot binary book — 12 bytes per entry: Zobrist key, encoded move, weight, learn
-        data. The engine decodes the key, binary-searches the book, and plays the move if a
-        match exists. This avoids spending search time on positions that already have a
-        well-known theoretical answer.
+        For the first few dozen moves, the engine reads from <code>Titans.bin</code>, a
+        Polyglot binary book with 12 bytes per entry (Zobrist key, encoded move, weight,
+        and learn data). The engine computes the key, binary-searches the book, and plays
+        the move if a match exists, saving search time in well-known openings.
       </p>
 
       <h2>Draws and dead positions</h2>
       <p>
         Repetition (<code>board.isRepetition(2)</code>), the 50-move rule
         (<code>board.isHalfMoveDraw()</code>), and insufficient-material detection all return
-        a score of 0, nudging the engine away from positions that are technically drawn —
-        which matters because evaluating a "drawn but ahead in material" position naively
-        would otherwise look like a win.
+        a score of 0. This keeps the engine out of drawn positions that might otherwise look
+        winning when ahead in material.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        The biggest takeaway was how much engineering effort goes into <em>not searching</em>
-        — opening books, transposition reuse, move ordering, draw detection. The actual
-        alpha-beta core is short; everything around it is what makes it playable in real
-        time.
+        Most of the engineering effort went into <em>not searching</em>: opening books,
+        transposition reuse, move ordering, and draw detection. The alpha-beta core itself
+        is short; everything around it is what makes it playable in real time.
       </p>
     </div>
 

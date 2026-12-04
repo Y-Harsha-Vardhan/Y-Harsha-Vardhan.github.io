@@ -217,7 +217,7 @@ if (updatedEl) {
   const render = (user) => {
     if (!user || typeof user.rating !== 'number') {
       slot.dataset.state = 'unrated';
-      ratingEl.textContent = '—';
+      ratingEl.textContent = '--';
       rankEl.textContent = `Codeforces · @${handle}`;
       return;
     }

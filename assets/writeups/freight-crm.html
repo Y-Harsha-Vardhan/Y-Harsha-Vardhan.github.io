@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Freight CRM — a production freight-forwarding CRM for a Mumbai logistics firm. React 19 SPA, Node/Express + SQLite backend, Gmail ingest, AI scoring, agent dispatch, rates and L1 freeze." />
+  <meta name="description" content="Freight CRM: a production freight-forwarding CRM for a Mumbai logistics firm with a React 19 SPA, Node/Express + SQLite backend, Gmail ingest, AI scoring, agent dispatch, and rates/L1 freeze." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Freight CRM — Harsha Vardhan</title>
+  <title>Freight CRM | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,10 +49,10 @@
     <span class="writeup-eyebrow">Freelance · Mumbai logistics firm</span>
     <h1>Freight CRM</h1>
     <p class="writeup-lede">
-      Production freight-forwarding CRM for a Mumbai logistics firm — I built the React SPA
-      framework the team rallied around, then shipped Buckets 6B–11: email drafts, enquiry
+      Production freight-forwarding CRM for a Mumbai logistics firm. I built the React SPA
+      framework the team worked on, then shipped Buckets 6B–11: email drafts, enquiry
       board, sea/air enquiry forms, agent dispatch, and rates with L1 freeze. Built in a
-      team of four (lead + three developers) over five weeks; live on a client-owned domain.
+      team of four (lead + three developers) over five weeks and deployed live on a client-owned domain.
     </p>
 
     <dl class="writeup-spec">
@@ -75,18 +75,18 @@
     <div class="writeup-body">
       <h2>My contribution</h2>
       <ul>
-        <li><strong>React SPA framework</strong> — converted the team's static HTML mockups into a
+        <li><strong>React SPA framework:</strong> converted the team's static HTML mockups into a
             React 19 + Vite app and set up the routing, sidebar, context, and the fetch
-            wrapper that every later bucket landed inside.</li>
-        <li><strong>Buckets 6B–11</strong> — Email Drafts pipeline (generator + UI + scheduler),
+            wrapper used across the rest of the modules.</li>
+        <li><strong>Buckets 6B–11:</strong> Email Drafts pipeline (generator, UI, and scheduler),
             Enquiry Board with Stage Tracker + Timeline, Sea-freight forms (FCL/LCL imp/exp),
-            Air-freight forms + mode picker, Agent Dispatch with the 4-hour reminder loop
+            Air-freight forms + mode picker, Agent Dispatch with a 4-hour reminder loop
             and IMAP auto-reply threading, and the Rates table with L1 freeze + margin
             calculator.</li>
-        <li><strong>SPA integration for Buckets 2–5</strong> — merged my teammates' AI scoring,
+        <li><strong>SPA integration for Buckets 2–5:</strong> merged my teammates' AI scoring,
             field extraction, reply parser, and SMTP sender modules into the React app in a
             single merge sequence on 2026-05-25.</li>
-        <li><strong>Documentation</strong> — sole author of <code>REMAINING_WORK.md</code> and
+        <li><strong>Documentation:</strong> sole author of <code>REMAINING_WORK.md</code> and
             <code>BUCKET_7_9_ASSUMPTIONS.md</code>; co-author and primary maintainer of the
             developer guide.</li>
       </ul>
@@ -116,14 +116,14 @@
 
       <h2>AI scoring (Bucket 3, integrated)</h2>
       <p>
-        Five weighted signals score each incoming message — sender domain
+        Five weighted signals score each incoming message: sender domain
         (<strong>30</strong>), subject keywords like <em>quote / RFQ / freight rate</em>
         (<strong>25</strong>), body terms + quantity + incoterm (<strong>20</strong>),
-        PDF/Excel/packing-list attachment (<strong>15</strong>), first-in-thread bonus
+        PDF/Excel/packing-list attachment (<strong>15</strong>), and first-in-thread bonus
         (<strong>10</strong>). Thresholds: <strong>≥75 auto-creates</strong> an enquiry,
-        <strong>50–74 routes to a review queue</strong>, &lt;50 silently skips. Tunable
-        through a sandbox UI on the Inbox screen — Shreshta built the scorer; I wired the
-        sandbox into the React SPA.
+        <strong>50–74 routes to a review queue</strong>, and &lt;50 silently skips. Tunable
+        through a sandbox UI on the Inbox screen (Shreshta built the scorer; I wired the
+        sandbox into the React SPA).
       </p>
 
       <h2>Margin calculator + L1 freeze (Bucket 11)</h2>
@@ -131,7 +131,7 @@
         The margin tab computes Buy(INR) = Buy(USD) × <code>exchange_rate</code> (default
         <strong>83.50</strong>, mutable in <code>settings</code>). A slider sets the
         margin 0–30%; under <strong>12%</strong> the route hard-locks the quote with a
-        "needs approval" badge. L1 freeze is an idempotent endpoint — it snapshots the
+        "needs approval" badge. L1 freeze is an idempotent endpoint: it snapshots the
         INR conversion using the current <code>settings.exchange_rate</code>, advances the
         enquiry stage, and writes one immutable row to <code>enquiry_timeline</code>.
         Re-firing the route doesn't double-snapshot.
@@ -139,21 +139,19 @@
 
       <h2>Team &amp; work split</h2>
       <p>
-        Built in a team of four — a lead who brought the team together and three
-        developers. My buckets are listed above; crediting the rest by name and bucket
-        below, partly because it's accurate, partly because portfolio-grade transparency
-        on freelance team work is the framing reviewers actually want.
+        Built in a team of four: a lead who coordinated the engagement and three developers.
+        My modules are listed above; the rest of the team's ownership is below:
       </p>
       <ul>
-        <li><strong>Mohith</strong> — team lead; connected the team and ran the engagement
+        <li><strong>Mohith:</strong> team lead; connected the team and ran the engagement
             end-to-end. Repo bootstrap, branch integration / release management, production
-            deploy runbook (GCP / Nginx / Certbot / PM2), Bucket 6C (Gmail App Password UX).
+            deploy runbook (GCP / Nginx / Certbot / PM2), and Bucket 6C (Gmail App Password UX).
             I owned the Node-side production build-serve config (Vite build pipeline +
             static-middleware ordering) the runbook deploys against; GCP / Nginx / TLS
             were lead-led.</li>
-        <li><strong>Shreshta</strong> — Buckets 3, 4, 5 and 6A (AI scoring, field extraction,
-            reply parser, SMTP sender) — the ingest layer I integrated into the SPA.</li>
-        <li><strong>Lochan Sai</strong> — Buckets 12, 13, 14, 15 (quote versions, analytics,
+        <li><strong>Shreshta:</strong> Buckets 3, 4, 5 and 6A (AI scoring, field extraction,
+            reply parser, SMTP sender), which formed the ingest layer I integrated into the SPA.</li>
+        <li><strong>Lochan Sai:</strong> Buckets 12, 13, 14, 15 (quote versions, analytics,
             agent rating + Best-Fit ranking, Rate Recommendations, LLM-backed reply
             analysis, lost-deal patterns) + ops layer (jobs / customs / documents tables).</li>
       </ul>

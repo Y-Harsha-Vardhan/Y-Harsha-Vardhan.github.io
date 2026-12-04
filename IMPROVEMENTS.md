@@ -2,7 +2,7 @@
 
 A working document for closing the gap between *polished container* (where the site is now) and *content worth shortlisting* (where a recruiter would advance you). Cross items off as you ship them; new gaps surfaced during work go in as new tiers.
 
-**Current state (Jul 11, 2026).** 8 cards in the project grid, live Freight CRM engagement with a recommendation letter, third-year at IIT Bombay Honours-in-CS track, Codeforces `limitless__`, JEE Advanced AIR 170. The visual layer, writeups, résumé download, and now a GitHub profile README that mirrors the site — done. The last portfolio pass added hard-number chips to Chess (`Beat 1500 Lichess · 63/63 puzzles`) and SoQ (`Top 10 SoQ '25 · Sharpe 3.60`), added Freight CRM as an Experience card with an Honours-in-CS badge on Education, and expanded the Skills groups to match what the master DB and the Freight CRM stack actually confirm. Remaining work is overwhelmingly **content**, not styling.
+**Current state (Dec 4, 2026; plan last re-prioritised Jul 11, 2026).** 8 cards in the project grid, live Freight CRM engagement with a recommendation letter, third-year at IIT Bombay Honours-in-CS track, Codeforces `limitless__`, JEE Advanced AIR 170. The visual layer, writeups, résumé download, and now a GitHub profile README that mirrors the site — done. The last portfolio pass added hard-number chips to Chess (`Beat 1500 Lichess · 63/63 puzzles`) and SoQ (`Top 10 SoQ '25 · Sharpe 3.60`), added Freight CRM as an Experience card with an Honours-in-CS badge on Education, and expanded the Skills groups to match what the master DB and the Freight CRM stack actually confirm. Remaining work is overwhelmingly **content**, not styling.
 
 **Recruiter lens.** Recruiters spend 20–40s per portfolio. The scan pattern: hero → status pill → project cards (metric chips first) → résumé PDF → LinkedIn. What they're looking for in that pass: (1) can I place them in a bucket (SWE / Quant / Research), (2) is there a hard number I can quote to a hiring manager, (3) is there anyone else vouching for them. Items below are ordered by how directly they answer those three questions.
 
@@ -23,6 +23,7 @@ Tags: `[CLAUDE]` = I can ship without you · `[USER]` = you have to do the subst
 - ✅ Skills groups expanded (Verilog / Assembly / LaTeX, Docker / GCP / Nginx / PM2, TensorFlow, Express / Vite / SQLite, Stochastic processes).
 - ✅ Reports: CP problem count 150+ → 300+.
 - ✅ A4 — dual résumé downloads: Hero and Resume section both offer SWE + Quant PDFs (`assets/resumes/SOFTWARE.pdf`, `assets/resumes/QUANT.pdf`); old `HarshaVardhan-Resume.pdf` deleted.
+- ✅ E1/E2 — research card (PRCs) + CS409 TA entry, Dec 2026.
 - ✅ A5 — Hero status pill sharpened to `SWE / Quant / Research internships · Summer 2027`.
 
 ---
@@ -159,31 +160,20 @@ Pick the strongest report (Graph Routing or Quant), convert the PDF into a long-
 
 These are unlocked once the underlying engagements are confirmed. Not blockers for any other work above.
 
-#### E1 · Theoretical Cryptography research strip  `[ON HOLD — USER + CLAUDE]`
-**Why:** Research under Prof. Sruthi Shekar (randomness extractors, leakage-resilient PRG/PRF, succinct proofs) would be a strong differentiator above the project grid and a natural narrative continuation from the CS409 card. Same advisor as the cryptography course.
-**Blocker:** engagement not yet formally confirmed. Hold until status is firm.
-**When unblocked:** small 2–3 line section between Hero and Projects with advisor name + date range + one-sentence direction.
-**Effort:** 30 min once confirmed.
-
-#### E2 · Teaching & Mentorship strip  `[ON HOLD — USER + CLAUDE]`
-**Why:** TA · CS409 Intro to Cryptography (Prof. Sruthi Shekar) + Student Mentor · Summer of Science '26 (MnP Club, 10 mentees on crypto / ZK). Adds a "responsibility" signal the site doesn't carry today.
-**Blocker:** TA appointment not yet formally confirmed.
-**When unblocked:** compact one-row section near the Resume section listing both roles.
-**Effort:** 30 min once confirmed.
+#### E1 / E2 · Research and teaching  `[SHIPPED Dec 2026]`
+Research (BTP/RnD on pseudorandom error-correcting codes, Prof. Sruthi Sekar) replaced the Applied Cryptography project card, with a writeup page, report and slides (`assets/reports/rnd_*.pdf`). CS409 TA role added to the Experience timeline. Open: Summer of Science '26 mentor role not yet on the site.
 
 ---
 
 ## Recommended execution order
 
-**This week (1 evening + 2 hours):** A3 (résumé PDF sync) + A5 (status pill sharpening) + D1 (recommendation letter surfacing). Three near-zero-effort recruiter-priority wins; A3 alone has the highest ROI on this document.
+**Next up (1 evening):** D1 (recommendation letter surfacing), the one remaining near-zero-effort recruiter-priority win. A3, A4 and A5 have shipped.
 
-**This weekend:** A2 (photo) + A4 (dual-résumé Hero) + B1 (metric chips on the remaining 6 cards). All you-provides-input-then-I-integrate.
+**This weekend:** A2 (photo) + B1 (metric chips on the remaining 6 cards). All you-provides-input-then-I-integrate.
 
 **This month:** B4 (pinned-repo READMEs) + B3 (About lead rewrite) + start C1 (scaffolding the original project). B6 (Advanced DL card) lands if lab material surfaces.
 
 **Then:** D2 (case study — SoQ INTERVIEW_PREP is the source material) → D3 (inline blog post) → C1 ship.
-
-**Unblock when confirmed:** E1 (research strip) + E2 (teaching strip). Both small in effort, large in narrative weight.
 
 **Lowest priority (do last):** D5 (SEO baseline). Deferred — pick this up only after everything above has landed.
 

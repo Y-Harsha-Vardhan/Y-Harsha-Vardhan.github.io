@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SoQ Trading Signal Backtester — a Python framework for evaluating trading strategies with intra-bar TP/SL execution, Sharpe, drawdowns, and lookahead-bias checks." />
+  <meta name="description" content="SoQ Trading Signal Backtester: a Python framework for evaluating trading strategies with intra-bar TP/SL execution, Sharpe, drawdowns, and lookahead-bias checks." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Quantitative Trading Backtester — Harsha Vardhan</title>
+  <title>Quantitative Trading Backtester | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,7 +65,7 @@
       <dt>Stack</dt>
       <dd>pandas · pandas_ta · numpy · plotly · matplotlib</dd>
       <dt>Core</dt>
-      <dd><code>backtester.py</code> (~197 LOC) — <code>TradeType</code>, <code>Position</code>, <code>TradePair</code>, <code>BackTester</code></dd>
+      <dd><code>backtester.py</code> (~197 LOC): <code>TradeType</code>, <code>Position</code>, <code>TradePair</code>, <code>BackTester</code></dd>
       <dt>Capital</dt>
       <dd>$1,000 initial · 0.15% brokerage per leg · compounding or fixed-stake (<code>compound_flag</code>)</dd>
       <dt>Dataset</dt>
@@ -78,56 +78,52 @@
       <h2>What it does</h2>
       <p>
         Input is two CSVs: <strong>signals</strong> (timestamp, direction, optional
-        TP/SL) and a <strong>master OHLCV reference</strong> — for this project, daily
-        Bitcoin candles from Sept 2019 through 2023. The <code>BackTester</code> class
+        TP/SL) and a <strong>master OHLCV reference</strong> (for this project, daily
+        Bitcoin candles from Sept 2019 through 2023). The <code>BackTester</code> class
         walks the signal stream, opens and closes <code>Position</code> objects, checks for
         intra-bar TP/SL triggers, and collects each completed round-trip as a
-        <code>TradePair</code>. From those it computes everything from net PnL to
-        max drawdown to consecutive-loss streaks.
+        <code>TradePair</code>. From those it computes net PnL, max drawdown, and
+        consecutive-loss streaks.
       </p>
 
-      <h2>The interesting parts</h2>
+      <h2>Implementation details</h2>
 
       <h3>1. Intra-bar TP/SL execution</h3>
       <p>
-        Most beginner backtests fill at the candle close, which silently inflates results
-        because TP and SL targets are often hit somewhere <em>inside</em> the bar, not at
-        its end. <code>check_tp_sl()</code> walks the master data within each bar and closes
-        the position at the actual trigger price — high ≥ TP for longs, low ≤ TP for shorts.
-        That single change is the difference between a backtest that looks great and one
-        that's actually defensible.
+        Filling at the candle close inflates results whenever TP or SL targets are hit
+        <em>inside</em> the bar. <code>check_tp_sl()</code> checks the bar's high and low
+        and closes the position at the trigger price (high ≥ TP for longs, low ≤ TP for
+        shorts), which makes the simulation much more realistic.
       </p>
 
       <h3>2. Position-reversal signals</h3>
       <p>
-        The signal vocabulary is <code>{1, −1, 2, −2, 0}</code> — open long, open short,
-        close-and-reverse-to-long, close-and-reverse-to-short, hold. A single bar can flip
-        a long into a short atomically, avoiding the gap-risk ambiguity of issuing a close
-        followed by a new open across two bars.
+        The signal vocabulary is <code>{1, −1, 2, −2, 0}</code>: open long, open short,
+        close-and-reverse-to-long, close-and-reverse-to-short, and hold. A single bar can
+        flip a long into a short atomically instead of splitting close and open across two
+        bars.
       </p>
 
       <h3>3. Lookahead-bias guard</h3>
       <p>
         A signal generated on the close of bar <code>i</code> is always executed at the
-        <em>open</em> of bar <code>i+1</code> — never at the same bar's close. That single
-        rule makes the whole simulation honest: the strategy can never trade on a price it
-        wouldn't have seen yet in production. Easy to write, easy to forget, painful to
-        debug after the fact.
+        <em>open</em> of bar <code>i+1</code>, never at the same bar's close. That guarantees
+        the strategy cannot trade on prices it would not have seen yet in live execution.
       </p>
 
       <h3>4. Realistic costs</h3>
       <p>
-        Every trade pays a 0.15% transaction cost in the PnL formula. Small per-trade, big
-        impact on the Sharpe number — and a reminder that "this strategy works" usually
-        means "this strategy works <em>after</em> realistic frictions."
+        Every trade pays a 0.15% transaction cost in the PnL formula. Even a small fee per
+        leg has a noticeable effect on Sharpe and filters out strategies that only work
+        without friction.
       </p>
 
       <h2>Strategy on top</h2>
       <p>
         The bundled <code>strat()</code> in <code>main.py</code> is a volume-spike trend
         follower: a long entry on a 1.5σ-above-mean volume spike with a green close
-        (short on red), trailing stop at close ± 2×ATR, exit on three consecutive adverse
-        closes or a stop breach. Nothing exotic — the backtester was the point.
+        (short on red), trailing stop at close ± 2×ATR, and exit on three consecutive adverse
+        closes or a stop breach.
       </p>
 
       <h2>Metrics reported</h2>
@@ -142,11 +138,10 @@
         dual-axis plot of capital evolution against the underlying price.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        The lesson wasn't the strategy — it was that <strong>most of what makes a backtest
-        trustworthy is friction</strong>: intra-bar fills, realistic costs, lookahead
-        checks. Without those, every chart slopes up and to the right.
+        The main lesson was how much of a backtest's credibility comes from modeling friction
+        properly: intra-bar fills, transaction costs, and lookahead checks.
       </p>
     </div>
 

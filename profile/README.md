@@ -16,7 +16,7 @@ Systems · Algorithms · Applied Cryptography · Web
 
 ---
 
-Second-year CS undergrad at IIT Bombay (Honours track). I work across systems, algorithms, applied cryptography, and the web — most of what's pinned below was built either for a course I wanted to push past the brief on, or for a real engagement where the code had to survive contact with users.
+Third-year CS undergrad at IIT Bombay (Honours track). I work across systems, algorithms, applied cryptography, and the web — most of what's pinned below was built either for a course I wanted to push past the brief on, or for a real engagement where the code had to survive contact with users.
 
 For the full writeups, decision logs, and reports, see the **[portfolio](https://y-harsha-vardhan.github.io)**.
 
@@ -68,11 +68,9 @@ SAT-based puzzle solvers built for CS228 Logic — encode the puzzle into CNF, h
 
 ---
 
-### 5. [Applied Cryptography (CS409)](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs)
+### 5. [Pseudorandom Error-Correcting Codes (Research)](https://y-harsha-vardhan.github.io/assets/writeups/theoretical-cryptography.html)
 
-Lab work from CS409 under Prof. Sruthi Shekar — symmetric primitives, public-key constructions, attacks on weak ciphers, and protocol-level analysis.
-
-**Stack:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+BTP/RnD research (Jun–Nov 2026) under Prof. Sruthi Sekar on pseudorandom codes — security notions, CPA-to-CCA lifting with hinting PRGs, and LLM watermarking. Report and slides are on the site. Grew out of the [CS409 labs](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs), where I later served as TA.
 
 ---
 

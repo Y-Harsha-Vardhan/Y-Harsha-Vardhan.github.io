@@ -24,18 +24,18 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Harsha Vardhan — Computer Science student at IIT Bombay. Systems, algorithms, ML, and web." />
+  <meta name="description" content="Harsha Vardhan - Computer Science student at IIT Bombay. Systems, algorithms, ML, and web." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Harsha Vardhan — Portfolio" />
+  <meta property="og:title" content="Harsha Vardhan - Portfolio" />
   <meta property="og:description" content="Computer Science @ IIT Bombay. Systems, algorithms, ML, and web." />
   <meta property="og:image" content="./assets/images/my-avatar.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <title>Harsha Vardhan — CS @ IIT Bombay · Portfolio</title>
+  <title>Harsha Vardhan | CS @ IIT Bombay</title>
 
   <link rel="shortcut icon" href="./assets/images/favicon.ico" type="image/x-icon" />
 
@@ -107,12 +107,13 @@
           <h1 class="hero-title">
             <span class="hero-label">I'm Harsha Vardhan.</span>
             <span class="hero-gradient">CS @ IIT Bombay.</span>
-            <span class="hero-gradient-soft">I build systems-oriented projects and quantitative trading models.</span>
+            <span class="hero-gradient-soft">I build systems, quantitative models, and production software.</span>
           </h1>
 
           <p class="hero-sub">
-            Third-year undergrad. Comfortable across low-level systems, algorithms, and ML —
-            with a bias for clean code, measurable results, and problems that aren't already on a tutorial.
+            Third-year CS undergrad. I shipped a live freight CRM for a Mumbai logistics firm,
+            placed in the top 10 of Summer of Quant, and studied pseudorandom codes under
+            Prof. Sruthi Sekar.
           </p>
 
           <div class="hero-ctas">
@@ -120,14 +121,17 @@
               <span>View my work</span>
               <ion-icon name="arrow-forward-outline"></ion-icon>
             </a>
-            <a href="assets/resumes/SOFTWARE.pdf" class="btn btn--ghost" download target="_blank" rel="noopener">
-              <ion-icon name="download-outline"></ion-icon>
-              <span>Résumé · SWE</span>
-            </a>
-            <a href="assets/resumes/QUANT.pdf" class="btn btn--ghost" download target="_blank" rel="noopener">
-              <ion-icon name="download-outline"></ion-icon>
-              <span>Résumé · Quant</span>
-            </a>
+            <details class="resume-menu">
+              <summary class="btn btn--ghost">
+                <ion-icon name="download-outline"></ion-icon>
+                <span>Résumé</span>
+                <ion-icon name="chevron-down-outline" class="resume-menu-caret"></ion-icon>
+              </summary>
+              <div class="resume-menu-list">
+                <a href="assets/resumes/SOFTWARE.pdf" download target="_blank" rel="noopener">Software (SWE)</a>
+                <a href="assets/resumes/QUANT.pdf" download target="_blank" rel="noopener">Quant / Research</a>
+              </div>
+            </details>
             <a href="#contact" class="btn btn--ghost">
               <ion-icon name="mail-outline"></ion-icon>
               <span>Get in touch</span>
@@ -193,9 +197,10 @@
         <span class="eyebrow"><span class="eyebrow-dot"></span>About</span>
         <h2 class="section-title">A short version of the longer story.</h2>
         <p class="section-lead">
-          I am a Computer Science student with a strong interest in systems, web development, and
-          problem-solving. I enjoy building clean, efficient interfaces backed by solid engineering
-          fundamentals — writing maintainable code and understanding how things work under the hood.
+          I'm a Computer Science (Honours) student at IIT Bombay. Recently I built and deployed a
+          production CRM, a backtester that placed top 10 in Summer of Quant, and a C++ chess
+          engine, and I spent a semester reading research on pseudorandom codes. I like software
+          that holds up under real use, and I like knowing how it works underneath.
         </p>
       </div>
 
@@ -210,14 +215,14 @@
               <div class="work-icon"><img src="./assets/images/icon-design.svg" alt="" /></div>
               <div>
                 <h4>Problem Solving &amp; Algorithms</h4>
-                <p>Strong DSA foundation with competitive programming and efficiency-driven problem solving.</p>
+                <p>300+ competitive programming problems (Codeforces <code>limitless__</code>), with a focus on time and memory efficiency.</p>
               </div>
             </li>
             <li>
               <div class="work-icon"><img src="./assets/images/icon-dev.svg" alt="" /></div>
               <div>
                 <h4>Systems &amp; Low-Level Programming</h4>
-                <p>Hands-on OS concepts, computer architecture, low-level code, and performance-oriented design.</p>
+                <p>C++17 chess engine, ten from-scratch data-structure labs, and graph routing on 5,000-node graphs. OS internals and computer architecture coursework.</p>
               </div>
             </li>
             <li>
@@ -231,11 +236,11 @@
               <div class="work-icon"><img src="./assets/images/icon-photo.svg" alt="" /></div>
               <div>
                 <h4>Software Engineering</h4>
-                <p>Modular, maintainable code with proper testing, version control, and clean design.</p>
+                <p>React 19 and Node/Express with SQLite, deployed live on GCP behind Nginx. Testing, clean APIs, and maintainable structure.</p>
               </div>
             </li>
           </ul>
-          <p class="work-footnote">Currently going deeper on systems programming, ML infrastructure, and quantitative engineering.</p>
+          <p class="work-footnote">Also: TA for CS409 Introduction to Cryptography. Now focusing on systems and ML.</p>
         </article>
 
         <article class="bento-card reveal" data-spotlight>
@@ -244,14 +249,14 @@
             <h3>Currently</h3>
           </header>
           <p class="bento-body">
-            B.Tech CSE @ IIT Bombay (2024 — 2028). Exploring full-stack engineering, cryptography,
+            B.Tech CSE @ IIT Bombay (2024-2028). Exploring full-stack engineering, cryptography,
             and quantitative systems.
           </p>
           <ul class="kv-list">
             <li><span>Location</span><b>Mumbai, India</b></li>
-            <li><span>Focus</span><b>Systems · ML · Crypto</b></li>
+            <li><span>Focus</span><b>Systems · ML</b></li>
             <li><span>Honours</span><b>Computer Science</b></li>
-            <li><span>Looking for</span><b>SWE / Research internships</b></li>
+            <li><span>Looking for</span><b>SWE / Quant / Research internships</b></li>
           </ul>
         </article>
 
@@ -264,7 +269,7 @@
             <li><b>Top 10</b><span>Summer of Quant '25</span></li>
             <li class="stat-cf" data-cf-handle="limitless__">
               <a class="stat-cf-link" href="https://codeforces.com/profile/limitless__" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">
-                <b data-cf-rating>—</b>
+                <b data-cf-rating>--</b>
                 <span data-cf-rank>Codeforces · loading…</span>
               </a>
             </li>
@@ -315,8 +320,8 @@
         <span class="eyebrow"><span class="eyebrow-dot"></span>Selected work</span>
         <h2 class="section-title">Projects across systems, ML, and the web.</h2>
         <p class="section-lead">
-          A mix of coursework, research, and personal builds. Click any card for a short
-          overview — open the full writeup or jump straight to the source.
+          A mix of coursework, freelance work, and personal builds. Click any card for a quick
+          summary, or open the full writeup and source code.
         </p>
       </div>
 
@@ -326,6 +331,7 @@
         <li><button class="filter-btn" data-filter="ai / ml">AI / ML</button></li>
         <li><button class="filter-btn" data-filter="web">Web</button></li>
         <li><button class="filter-btn" data-filter="quant">Quant</button></li>
+        <li><button class="filter-btn" data-filter="research">Research</button></li>
       </ul>
 
       <ul class="project-grid" data-spotlight-group>
@@ -372,23 +378,23 @@
             data-summary="A production freight-forwarding CRM for a Mumbai logistics firm. React 19 SPA over a Node/Express + SQLite backend with Gmail IMAP ingest, AI scoring, agent dispatch, and a rates/L1 freeze with margin calculator. Built in a four-person team over five weeks.">
           <a href="./assets/writeups/freight-crm.html" rel="noopener noreferrer">
             <figure class="project-media">
-              <img src="./assets/images/freight-crm.png" alt="Freight CRM — Enquiry Board" loading="lazy" />
+              <img src="./assets/images/freight-crm.png" alt="Freight CRM Enquiry Board" loading="lazy" />
               <span class="project-action"><ion-icon name="eye-outline"></ion-icon></span>
             </figure>
             <div class="project-body">
               <div class="project-meta-row">
                 <span class="project-tag">Web</span>
-                <span class="project-metric">Live · 31 tables · 124 endpoints</span>
+                <span class="project-metric">Live · team of 4 · ~50 of 124 endpoints</span>
               </div>
               <h3>Freight CRM</h3>
-              <p>Production CRM for a Mumbai logistics firm — SPA framework, enquiry board, dispatch, rates &amp; L1.</p>
+              <p>Production CRM for a Mumbai logistics firm: SPA framework, enquiry board, dispatch, rates, and L1.</p>
             </div>
           </a>
         </li>
 
         <li class="project-card reveal" data-category="systems" data-spotlight
             data-source="https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS228-Logic/Assignments/Assignment%201"
-            data-summary="Two classic puzzles — Sudoku and Sokoban — translated into Boolean satisfiability and handed off to an off-the-shelf SAT solver. The work is in the encoding; the solver does the search.">
+            data-summary="Sudoku and Sokoban translated into Boolean satisfiability and solved with PySAT. Most of the work is in choosing compact CNF encodings so the solver finishes quickly.">
           <a href="./assets/writeups/sat-puzzle-solvers.html" rel="noopener noreferrer">
             <figure class="project-media">
               <img src="./assets/images/sat.png" alt="SAT Solver" loading="lazy" />
@@ -397,7 +403,7 @@
             <div class="project-body">
               <div class="project-meta-row">
                 <span class="project-tag">Systems</span>
-                <span class="project-metric">Sudoku + Sokoban</span>
+                <span class="project-metric">729 vars · 6 clause families</span>
               </div>
               <h3>SAT-Based Puzzle Solvers</h3>
               <p>Sudoku and Sokoban encoded as Boolean satisfiability with PySAT.</p>
@@ -405,28 +411,27 @@
           </a>
         </li>
 
-        <li class="project-card reveal" data-category="systems" data-spotlight
-            data-source="https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs"
-            data-summary="CTF-style cryptography exploits — each lab is a live remote service implementing a primitive with a subtle flaw. The challenge is to recover the flag: keystream reuse, HMAC timing attacks, hash collisions, ECDSA nonce reuse.">
-          <a href="./assets/writeups/applied-cryptography.html" rel="noopener noreferrer">
+        <li class="project-card reveal" data-category="research" data-spotlight
+            data-summary="Research with Prof. Sruthi Sekar on pseudorandom error-correcting codes: codes that look uniformly random yet survive corruption, with applications to LLM watermarking. Covers CPA-to-CCA lifting via hinting PRGs; report and slides included.">
+          <a href="./assets/writeups/theoretical-cryptography.html" rel="noopener noreferrer">
             <figure class="project-media">
-              <img src="./assets/images/crypto.jpg" alt="Applied Cryptography" loading="lazy" />
+              <img src="./assets/images/crypto.jpg" alt="Pseudorandom error-correcting codes research" loading="lazy" />
               <span class="project-action"><ion-icon name="eye-outline"></ion-icon></span>
             </figure>
             <div class="project-body">
               <div class="project-meta-row">
-                <span class="project-tag">Systems</span>
-                <span class="project-metric">4 labs · live CTF</span>
+                <span class="project-tag">Research</span>
+                <span class="project-metric">Report + talk · Nov 2026</span>
               </div>
-              <h3>Applied Cryptography &amp; Exploits</h3>
-              <p>CTR keystream reuse, HMAC timing attacks, MD collisions.</p>
+              <h3>Pseudorandom Error-Correcting Codes</h3>
+              <p>CCA-secure pseudorandom codes and LLM watermarking.</p>
             </div>
           </a>
         </li>
 
         <li class="project-card reveal" data-category="systems" data-spotlight
             data-source="https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS213-DSA"
-            data-summary="Ten labs of from-scratch C++ implementations — balanced trees, divide-and-conquer matrix multiplication, custom hash maps, leftist heaps, tries, MSTs. The building blocks of every larger system.">
+            data-summary="Ten C++ labs implementing core data structures and algorithms from scratch, including balanced trees, divide-and-conquer matrix multiplication, custom hash maps, leftist heaps, tries, and MSTs.">
           <a href="./assets/writeups/advanced-algorithms.html" rel="noopener noreferrer">
             <figure class="project-media">
               <img src="./assets/images/algorithm.jpg" alt="Algorithms" loading="lazy" />
@@ -435,7 +440,7 @@
             <div class="project-body">
               <div class="project-meta-row">
                 <span class="project-tag">Systems</span>
-                <span class="project-metric">10 labs · C++17</span>
+                <span class="project-metric">10 labs · ~10K LOC C++17</span>
               </div>
               <h3>Advanced Algorithm Implementations</h3>
               <p>Red-Black trees, Strassen multiplication, optimized hash tables.</p>
@@ -445,7 +450,7 @@
 
         <li class="project-card reveal" data-category="web" data-spotlight
             data-source="https://github.com/8787233419/e-commerce-dashboard"
-            data-summary="A Devcom team project — a React + Vite restaurant frontend with menu browsing, category filtering, and a login / signup flow. Backend lived in a separate stream and never landed in this repo.">
+            data-summary="A Devcom team project built with React and Vite for menu browsing, category filtering, and login/signup flows. The backend was developed separately and is not in this repo.">
           <a href="./assets/writeups/restaurant-ecommerce.html" rel="noopener noreferrer">
             <figure class="project-media">
               <img src="./assets/images/food.png" alt="Restaurant Web App" loading="lazy" />
@@ -454,10 +459,10 @@
             <div class="project-body">
               <div class="project-meta-row">
                 <span class="project-tag">Web</span>
-                <span class="project-metric">React 18 · Vite</span>
+                <span class="project-metric">React 18 · 13 components</span>
               </div>
               <h3>Restaurant E-Commerce Platform</h3>
-              <p>Devcom team frontend — menu, filtering, auth views.</p>
+              <p>Devcom team frontend with menu, filtering, and auth views.</p>
             </div>
           </a>
         </li>
@@ -519,29 +524,29 @@
             </h3>
             <ol class="tline">
               <li>
-                <span class="tline-year">2024 — 28</span>
+                <span class="tline-year">2024 - 2028</span>
                 <div class="tline-card">
                   <h4>B.Tech in Computer Science &amp; Engineering <span class="tline-badge">Honours in CS</span></h4>
                   <span class="tline-org">Indian Institute of Technology, Bombay</span>
-                  <p>Strong focus on systems, algorithms, cryptography, and machine learning. Coursework spans OS, computer architecture, applied crypto, and ML.</p>
+                  <p>Coursework spans operating systems, computer architecture, applied cryptography, algorithms, and machine learning.</p>
                   <div class="tline-tags"><span>Systems</span><span>Algorithms</span><span>Crypto</span><span>ML</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">2022 — 24</span>
+                <span class="tline-year">2022 - 2024</span>
                 <div class="tline-card">
-                  <h4>Intermediate (Class XII) — CBSE</h4>
+                  <h4>Intermediate (Class XII), CBSE</h4>
                   <span class="tline-org">Narayana Junior College</span>
-                  <p>Secured 97.8% with a strong foundation in Mathematics, Physics, and analytical problem-solving.</p>
+                  <p>Scored 97.8% with a focus on Mathematics and Physics.</p>
                   <div class="tline-tags"><span>Math</span><span>Physics</span></div>
                 </div>
               </li>
               <li>
                 <span class="tline-year">2022</span>
                 <div class="tline-card">
-                  <h4>Matriculation (Class X) — CBSE</h4>
+                  <h4>Matriculation (Class X), CBSE</h4>
                   <span class="tline-org">Narayana CO School</span>
-                  <p>Achieved 97.6% — consistent academic excellence throughout.</p>
+                  <p>Scored 97.6%.</p>
                 </div>
               </li>
             </ol>
@@ -553,16 +558,34 @@
             </h3>
             <ol class="tline">
               <li>
-                <span class="tline-year">May — Jun 2026</span>
+                <span class="tline-year">Aug 2026 - Present</span>
+                <div class="tline-card">
+                  <h4>Teaching Assistant · CS409 Introduction to Cryptography</h4>
+                  <span class="tline-org">IIT Bombay · Prof. Sruthi Sekar</span>
+                  <p>Run tutorials and doubt sessions and help students with cryptography concepts and lab assignments.</p>
+                  <div class="tline-tags"><span>Crypto</span><span>Teaching</span></div>
+                </div>
+              </li>
+              <li>
+                <span class="tline-year">Jun - Nov 2026</span>
+                <div class="tline-card">
+                  <h4>Cryptography Research · Pseudorandom Codes</h4>
+                  <span class="tline-org">IIT Bombay · Prof. Sruthi Sekar</span>
+                  <p>BTP/RnD reading project on pseudorandom error-correcting codes, done with a partner: security notions, CPA-to-CCA lifting with hinting PRGs, and applications to LLM watermarking. Read the core papers and presented the work in a report and talk.</p>
+                  <div class="tline-tags"><span>Cryptography</span><span>PRCs</span><span>Watermarking</span></div>
+                </div>
+              </li>
+              <li>
+                <span class="tline-year">May - Jun 2026</span>
                 <div class="tline-card">
                   <h4>Freight CRM · Freelance Software Engineer</h4>
                   <span class="tline-org">Ocean Transworld Logistics · Mumbai</span>
-                  <p>Paid ~5-week engagement, team of four. Shipped the React 19 SPA framework the team built on, plus Buckets 6B–11 — email drafts, enquiry board (Kanban + timeline), sea/air enquiry forms, agent dispatch with IMAP reminder loop, and the rates table with L1 freeze + margin calculator. ~50 of 124 endpoints, 13 of 31 tables. <b>Live deployment.</b></p>
+                  <p>Paid ~5-week engagement in a team of four. Built the React 19 SPA framework the team worked on, along with email drafts, the Kanban and timeline enquiry board, sea and air enquiry forms, agent dispatch with an IMAP reminder loop, and the rates table with L1 freeze and margin calculator (~50 of 124 endpoints, 13 of 31 tables). <b>Live deployment.</b></p>
                   <div class="tline-tags"><span>React 19</span><span>Node/Express</span><span>SQLite</span><span>GCP</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">Jun — Jul 2025</span>
+                <span class="tline-year">Jun - Jul 2025</span>
                 <div class="tline-card">
                   <h4>Quantitative Modeling &amp; Trading Systems</h4>
                   <span class="tline-org">Summer of Quant · IIT Bombay</span>
@@ -571,16 +594,7 @@
                 </div>
               </li>
               <li>
-                <span class="tline-year">2025</span>
-                <div class="tline-card">
-                  <h4>Applied Cryptography &amp; Security Research</h4>
-                  <span class="tline-org">IIT Bombay</span>
-                  <p>Real-world cryptographic attacks: CTR keystream reuse, HMAC timing side-channels, and Merkle–Damgård collision constructions, with focus on constant-time implementations.</p>
-                  <div class="tline-tags"><span>Crypto</span><span>Side channels</span><span>Security</span></div>
-                </div>
-              </li>
-              <li>
-                <span class="tline-year">2024 — Now</span>
+                <span class="tline-year">2024 - Present</span>
                 <div class="tline-card">
                   <h4>Systems &amp; Algorithm Engineering</h4>
                   <span class="tline-org">Course &amp; Self Projects</span>
@@ -589,7 +603,7 @@
                 </div>
               </li>
               <li>
-                <span class="tline-year">2024 — Now</span>
+                <span class="tline-year">2024 - Present</span>
                 <div class="tline-card">
                   <h4>Full-Stack &amp; Systems Projects</h4>
                   <span class="tline-org">Personal &amp; Course Projects</span>
@@ -612,7 +626,7 @@
           <li class="skill-group">
             <h5 class="skill-group-label">Languages</h5>
             <ul class="skill-tags">
-              <li>Python</li><li>C / C++</li><li>JavaScript</li><li>Bash</li><li>Verilog</li><li>Assembly</li><li>LaTeX</li>
+              <li>C / C++</li><li>Python</li><li>JavaScript</li><li>Bash</li><li>Verilog</li><li>Assembly</li><li>LaTeX</li>
             </ul>
           </li>
           <li class="skill-group">
@@ -622,32 +636,32 @@
             </ul>
           </li>
           <li class="skill-group">
-            <h5 class="skill-group-label">ML &amp; data</h5>
-            <ul class="skill-tags">
-              <li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li>
-            </ul>
-          </li>
-          <li class="skill-group">
             <h5 class="skill-group-label">Web</h5>
             <ul class="skill-tags">
               <li>React</li><li>Node.js</li><li>Express</li><li>Vite</li><li>SQLite</li><li>HTML / CSS</li><li>Git</li>
             </ul>
           </li>
           <li class="skill-group">
+            <h5 class="skill-group-label">ML &amp; data</h5>
+            <ul class="skill-tags">
+              <li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li>
+            </ul>
+          </li>
+          <li class="skill-group">
             <h5 class="skill-group-label">Math</h5>
             <ul class="skill-tags">
-              <li>Probability</li><li>Linear algebra</li><li>Stochastic processes</li><li>Time series</li>
+              <li>Probability</li><li>Linear algebra</li><li>Stochastic processes</li><li>Time series</li><li>Cryptography</li>
             </ul>
           </li>
         </ul>
 
         <div class="learning-strip">
           <span class="learning-label">
-            <span class="learning-dot"></span>Currently learning
+            <span class="learning-dot"></span>Currently focusing on
           </span>
           <ul class="skill-tags skill-tags--accent">
-            <li>Distributed systems</li>
-            <li>Rust</li>
+            <li>Systems</li>
+            <li>Machine learning</li>
           </ul>
         </div>
       </div>
@@ -669,7 +683,7 @@
         <div class="report-feature-body">
           <div class="report-meta" data-topic="systems"><span>Systems / Algorithms</span><i></i><time datetime="2025-11-22">Nov 22, 2025</time></div>
           <h3>Graph-Based Routing System Simulation</h3>
-          <p>Designed and implemented a modular graph-based navigation system supporting shortest paths, k-shortest paths, heuristics, and delivery scheduling with real-world constraints. Built from the ground up with composable solvers and rigorous benchmarking.</p>
+          <p>Built a modular graph routing system in C++ supporting shortest paths, k-shortest paths, heuristics, and constrained delivery scheduling, benchmarked on large graphs.</p>
           <span class="report-link report-link--lg">Read full PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
         </div>
       </a>
@@ -691,9 +705,21 @@
           <a href="./assets/reports/cryptoReport.pdf" target="_blank" rel="noopener noreferrer">
             <figure><img src="./assets/reports/images/crypto.jpg" alt="" loading="lazy" /></figure>
             <div class="report-tile-body">
-              <div class="report-meta" data-topic="security"><span>Security / Cryptography</span><i></i><time datetime="2025-11-01">Nov 1, 2025</time></div>
-              <h3>Applied Cryptography &amp; Exploit Analysis</h3>
+              <div class="report-meta" data-topic="security"><span>Coursework / Cryptography</span><i></i><time datetime="2025-11-01">Nov 1, 2025</time></div>
+              <h3>CS409 Lab Report: Applied Cryptography &amp; Exploits</h3>
               <p>CTR keystream reuse, timing side-channels, and hash collision constructions on real protocols.</p>
+              <span class="report-link">Read PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
+            </div>
+          </a>
+        </li>
+
+        <li class="report-tile reveal" data-spotlight>
+          <a href="./assets/reports/rnd_PRC.pdf" target="_blank" rel="noopener noreferrer">
+            <figure><img src="./assets/reports/images/rnd_prc.jpg" alt="" loading="lazy" /></figure>
+            <div class="report-tile-body">
+              <div class="report-meta" data-topic="security"><span>Research / Cryptography</span><i></i><time datetime="2026-11-30">Nov 30, 2026</time></div>
+              <h3>Pseudorandom Error-Correcting Codes</h3>
+              <p>CPA-to-CCA lifting for pseudorandom codes via hinting PRGs, and why the inner PKE layer is necessary. <a href="./assets/reports/rnd_presentation.pdf" target="_blank" rel="noopener noreferrer">Slides</a></p>
               <span class="report-link">Read PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
             </div>
           </a>
@@ -730,7 +756,7 @@
       <div class="section-head reveal">
         <span class="eyebrow"><span class="eyebrow-dot"></span>Contact</span>
         <h2 class="section-title">Let's build something together.</h2>
-        <p class="section-lead">Whether it's a project, internship, or just to say hi — my inbox is open.</p>
+        <p class="section-lead">Whether it's a project, an internship, or just a quick hello, feel free to reach out.</p>
       </div>
 
       <div class="contact-shell reveal">
@@ -742,7 +768,7 @@
             <h3 class="contact-headline">
               Have an <em>idea</em>, a <em>role</em>, or just want to <em>chat</em>?
             </h3>
-            <p class="contact-sub">Email is the best way to reach me — I read every message and write back quickly.</p>
+            <p class="contact-sub">Email is the best way to reach me. I read every message and usually reply within a day.</p>
 
             <ul class="contact-list">
               <li>
@@ -826,7 +852,7 @@
         </div>
         <div class="footer-meta-item">
           <dt>Last updated</dt>
-          <dd><time data-last-updated datetime="">—</time></dd>
+          <dd><time data-last-updated datetime="">--</time></dd>
         </div>
         <div class="footer-meta-item">
           <dt>Source</dt>
@@ -841,7 +867,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>© <span data-year></span> Harsha Vardhan. Designed with Claude. Shipped by Harsha.</p>
+      <p>© <span data-year></span> Harsha Vardhan.</p>
       <p class="footer-fineprint">Designed in the open. <a href="#hero">Back to top ↑</a></p>
     </div>
   </footer>

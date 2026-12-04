@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BTP/RnD project on pseudorandom error-correcting codes (PRCs) with Prof. Sruthi Sekar at IIT Bombay: security notions, CPA-to-CCA lifting with hinting PRGs, and applications to LLM watermarking." />
+  <meta name="theme-color" content="#08080d" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Pseudorandom Error-Correcting Codes | Harsha Vardhan</title>
+  <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/writeup.css" />
+</head>
+
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise"></div>
+  </div>
+
+  <nav class="writeup-nav">
+    <a href="../../index.html#projects" class="back-link" data-back>
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      Back to projects
+    </a>
+    <div class="writeup-actions">
+      <button type="button" class="copy-link-btn" data-copy-link aria-label="Copy link to this writeup">
+        <ion-icon name="link-outline"></ion-icon><span>Copy link</span>
+      </button>
+      <span class="brand">Harsha<span style="color: var(--blue-bright);">.</span></span>
+    </div>
+  </nav>
+
+  <main class="writeup">
+    <span class="writeup-eyebrow">Research · BTP / RnD · Cryptography</span>
+    <h1>Pseudorandom Error-Correcting Codes</h1>
+    <p class="writeup-lede">
+      A reading project on pseudorandom codes (PRCs): codes whose outputs look uniformly random
+      to anyone without the key, yet still decode correctly after a constant fraction of the
+      codeword is corrupted. The motivating application is undetectable watermarking of
+      language-model output.
+    </p>
+    <dl class="writeup-spec">
+      <dt>Timeline</dt>
+      <dd>Jun &ndash; Nov 2026 · report and talk in Autumn 2026</dd>
+      <dt>Advisor</dt>
+      <dd>Prof. Sruthi Sekar, IIT Bombay</dd>
+      <dt>Collaborator</dt>
+      <dd>Jigyasa Chouhan</dd>
+      <dt>Format</dt>
+      <dd>Paper reading, with a written report and a 31-slide presentation</dd>
+      <dt>Core papers</dt>
+      <dd>Christ&ndash;Gunn (CRYPTO 2024) · Alrabiah et al. (ePrint 2024/1840) · Döttling et al. (ePrint 2026/1227) · Koppula&ndash;Waters (CRYPTO 2019)</dd>
+    </dl>
+
+    <div class="writeup-body">
+      <h2>What a PRC is</h2>
+      <p>
+        A PRC is a keyed code with three algorithms (<code>KeyGen</code>, <code>Encode</code>,
+        <code>Decode</code>) that must satisfy three properties at once:
+      </p>
+      <ul>
+        <li><strong>Pseudorandomness:</strong> codewords are computationally indistinguishable
+            from uniform random strings, even with query access to the encoder.</li>
+        <li><strong>Robustness:</strong> decoding still succeeds when a constant fraction of
+            bits is corrupted.</li>
+        <li><strong>Soundness:</strong> a fixed string that was not produced by the encoder is
+            rejected, except with negligible probability over the key.</li>
+      </ul>
+      <p>
+        These pull against each other: error correction needs structure, and pseudorandomness
+        hides all structure. Stronger variants raise the bar further: adaptive robustness,
+        ideal security (indistinguishable from a random code with oracle access to both encoder
+        and decoder), and CPA/CCA security in the public-key setting.
+      </p>
+
+      <h2>Why it matters: watermarking</h2>
+      <p>
+        If a language model's sampling randomness is drawn from a PRC, the output carries a
+        watermark that can be detected later with the key. The properties map directly:
+        pseudorandomness gives undetectability, soundness gives no false positives, and
+        robustness lets detection survive both imperfect randomness recovery and edits to the
+        text. The presentation covers the binary, hash-based and multi-hash frameworks, and what
+        each type of adversary requires from the PRC.
+      </p>
+
+      <h2>CCA security in the standard model</h2>
+      <p>
+        The report focuses on how a CPA-secure construction is lifted to CCA security. It first
+        walks through the Koppula&ndash;Waters transformation, which uses a <strong>hinting
+        PRG</strong> and exact re-encryption checks to turn a CPA-secure PKE into a CCA-secure
+        one. It then explains how Döttling, Joux, Koppula, Rajasree and Waldner (ePrint
+        2026/1227) extend the idea to PRCs, and why the PRC case does not follow by simply
+        swapping the inner PKE for a PRC: a PRC decoder accepts anything near a codeword, so
+        the exact-equality check breaks even on honest, noisy inputs. Their fix is a
+        double-layer design with an exact PKE ciphertext wrapped inside a noise-tolerant PRC
+        codeword.
+      </p>
+
+      <h2>Why the inner layer is necessary</h2>
+      <p>
+        The report also works through, in detail, why the inner layer cannot be dropped. In a
+        PRC-only variant, the decoder can verify noise only on the column whose secret key it
+        holds, so the key-swap step in the CCA hybrid argument becomes distinguishable. The
+        report spells out the adversary: corrupt one component of the honest ciphertext
+        beyond the noise threshold and see which hybrid answers with &perp; and which returns
+        the message.
+      </p>
+
+      <h2>Mapping the landscape</h2>
+      <p>
+        The presentation places constructions in a hierarchy from one-way-function-based codes
+        up to ideal and CCA-secure PRCs, compares the assumptions they rely on (subexponential
+        LPN, planted hyperloop, Noisy McEliece and others), and covers robustness to deletions
+        and edits, including the emoji attack on LLM watermarks. It closes on open problems from
+        the survey: semantic robustness against paraphrasing, shorter detection inputs
+        (currently thousands of tokens), and constant-rate edit robustness for binary PRCs.
+      </p>
+
+      <h2>Where this started: CS409</h2>
+      <p>
+        My interest in cryptography began with the CS409 Introduction to Cryptography labs
+        (Aug&ndash;Sept 2025, taught by the same advisor). Each challenge was a live remote
+        service running a primitive with a subtle flaw, and I wrote Python exploits for
+        keystream reuse in OTP and CTR modes, a CBC padding oracle, an HMAC timing attack, a
+        Merkle&ndash;Damgård diamond-structure collision, and ECDSA nonce reuse. Seeing small
+        implementation mistakes break sound primitives made me want to understand why the
+        sound constructions hold. I later became a teaching assistant for the course
+        (Aug 2026 &ndash; present). Lab solutions are in
+        <a href="https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs" target="_blank" rel="noopener noreferrer">the course repo</a>.
+      </p>
+    </div>
+
+    <div class="writeup-cta">
+      <div class="writeup-cta-text">
+        <b>Report</b>
+        <span>11 pages · CPA-to-CCA lifting for PRCs</span>
+      </div>
+      <a href="../reports/rnd_PRC.pdf" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Read PDF
+      </a>
+    </div>
+    <div class="writeup-cta">
+      <div class="writeup-cta-text">
+        <b>Presentation slides</b>
+        <span>31 slides · watermarking, PRC hierarchy, open problems</span>
+      </div>
+      <a href="../reports/rnd_presentation.pdf" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="easel-outline"></ion-icon>
+        View slides
+      </a>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="../js/writeup.js" defer></script>
+</body>
+
+</html>

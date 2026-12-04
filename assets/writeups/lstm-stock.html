@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Stock Price Prediction with LSTM — a TensorFlow/Keras model that forecasts adjusted close prices using a 60-day window with MACD and RSI features." />
+  <meta name="description" content="Stock Price Prediction with LSTM: a TensorFlow/Keras model that forecasts adjusted close prices using a 60-day window with MACD and RSI features." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Stock Price Prediction (LSTM) — Harsha Vardhan</title>
+  <title>Stock Price Prediction (LSTM) | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,9 +63,9 @@
     <div class="writeup-body">
       <h2>Pipeline</h2>
       <p>
-        The script is interactive — it asks for a ticker and a date range, fetches daily
-        candles via <code>yfinance</code>, and runs a five-stage pipeline: feature
-        engineering → preprocessing → model build → train → forecast.
+        The script prompts for a ticker and date range, fetches daily candles via
+        <code>yfinance</code>, and runs a five-stage pipeline: feature engineering →
+        preprocessing → model build → train → forecast.
       </p>
 
       <h2>Features</h2>
@@ -73,25 +73,23 @@
         Rather than feeding raw close prices, the model takes three channels:
       </p>
       <ul>
-        <li><strong>Adjusted Close</strong> — the target signal, scaled.</li>
-        <li><strong>MACD</strong> — 12/26-period EMA difference plus a 9-period signal line,
-            a momentum/trend indicator.</li>
-        <li><strong>RSI(14)</strong> — relative strength index, oscillating 0–100;
-            overbought above 70, oversold below 30.</li>
+        <li><strong>Adjusted Close:</strong> the scaled target series.</li>
+        <li><strong>MACD:</strong> 12/26-period EMA difference plus a 9-period signal line
+            as a momentum/trend indicator.</li>
+        <li><strong>RSI(14):</strong> relative strength index (0–100; overbought above 70,
+            oversold below 30).</li>
       </ul>
       <p>
-        Adding technical indicators alongside the price gives the network more context than
-        the price series alone — momentum and overbought/oversold information are visible
-        in the input rather than requiring the network to learn them from scratch.
+        Including technical indicators gives the network direct momentum and
+        overbought/oversold signals instead of making it infer them from raw prices alone.
       </p>
 
       <h2>Preprocessing</h2>
       <p>
         All three features are <code>MinMaxScaler</code>-normalised to <code>[0, 1]</code>.
-        A sliding window of <strong>60 days</strong> is used to predict the next day's
-        adjusted close — so each training sample has shape
-        <code>(60, 3)</code>. An 80/20 chronological train/test split avoids the obvious
-        sin of randomly shuffling time-series data.
+        A sliding window of <strong>60 days</strong> predicts the next day's adjusted close,
+        so each training sample has shape <code>(60, 3)</code>. An 80/20 chronological
+        train/test split preserves temporal order without random shuffling.
       </p>
 
       <h2>Model</h2>
@@ -111,21 +109,18 @@
       <h2>Forecasting beyond the training range</h2>
       <p>
         For the 15-day forward forecast, the last known 60-day window is fed in, the next
-        scaled price is predicted, and that prediction is appended to the window — sliding
-        forward one day at a time. There's a deliberate simplification here: the MACD and
-        RSI for synthetic future days are held at their last known values rather than
-        recomputed (recomputing them from a predicted price compounds error fast). This is
-        called out in the code as a known approximation.
+        scaled price is predicted, and that prediction is appended to the sliding window
+        one day at a time. MACD and RSI for synthetic future days are held at their last
+        known values rather than recomputed from predicted prices, since recursive
+        recomputation compounds errors quickly.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        The model trains cleanly, but forecasting financial time series with an LSTM is
-        humbling — R² on the test set is much friendlier than performance on truly out-of-
-        sample data. The real takeaway was the <strong>shape of the pipeline</strong>:
-        feature engineering &gt; model choice, scaling and windowing matter, and recursive
-        forecasting compounds errors quickly. Useful scaffolding to extend with attention,
-        transformers, or proper walk-forward validation.
+        While the model fits the test split well, financial time series remain noisy out of
+        sample. The main takeaway was getting the pipeline right: feature engineering,
+        proper scaling and windowing, and understanding how fast recursive multi-step
+        forecasts accumulate error.
       </p>
     </div>
 

@@ -6,11 +6,11 @@
   <style>html{background-color:#08080d;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Restaurant E-Commerce Platform — a multi-screen food-ordering web app with menu browsing, cart, checkout, and admin views." />
+  <meta name="description" content="Restaurant E-Commerce Platform: a multi-screen food-ordering web app with menu browsing, cart, checkout, and admin views." />
   <meta name="theme-color" content="#08080d" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Restaurant E-Commerce Platform — Harsha Vardhan</title>
+  <title>Restaurant E-Commerce Platform | Harsha Vardhan</title>
   <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,10 +49,9 @@
     <span class="writeup-eyebrow">Devcom · IIT Bombay</span>
     <h1>Restaurant E-Commerce Platform</h1>
     <p class="writeup-lede">
-      A small restaurant ordering web app — landing page, browsable menu, search and
-      filter, login / signup — built as a Devcom team project in React on top of a Vite
-      dev pipeline. Frontend in this repo; backend lived in a separate, never-finalised
-      stream.
+      A restaurant ordering web app (landing page, browsable menu, search and filter,
+      login and signup) built as a Devcom team project in React with Vite. This repo
+      covers the frontend; the backend was developed separately and never merged in.
     </p>
 
     <dl class="writeup-spec">
@@ -61,7 +60,7 @@
       <dt>Stack</dt>
       <dd>React 18.3.1 · Vite 6.0.5 · React Router DOM 7 · Framer Motion 11 · FontAwesome · ESLint 9</dd>
       <dt>Structure</dt>
-      <dd>13 components · ~613 JSX LOC + ~1,700 CSS LOC · 4 routes — <code>/</code> · <code>/itempage</code> · <code>/login</code> · <code>/signup</code></dd>
+      <dd>13 components · ~613 JSX LOC + ~1,700 CSS LOC · 4 routes (<code>/</code>, <code>/itempage</code>, <code>/login</code>, <code>/signup</code>)</dd>
       <dt>Domain</dt>
       <dd>Menu (Shawarma · Sandwich · Biryani) · category browsing (Indian · Fast Food) · promo codes (<code>ILUVSHWRMA</code> = 40%) · marquee promo banner</dd>
       <dt>Build</dt>
@@ -73,12 +72,11 @@
     <div class="writeup-body">
       <h2>What it does</h2>
       <p>
-        The user-facing flow is the standard food-ordering loop: land on the homepage,
-        scroll through featured items and category strips, jump to the dedicated item page,
-        filter and search, sign in. The visual register is the part that took the most
-        time — animated transitions via Framer Motion, a marquee promo banner, and a
-        category-led layout that nudges the visitor toward the highlight items
-        (<em>Shawarma</em>, <em>Sandwich</em>, <em>Biryani</em>).
+        The user flow covers the basics of food ordering: land on the homepage, scroll
+        through featured items and category strips, open the item page, filter and search,
+        and sign in. Most of the effort went into the UI, including Framer Motion
+        transitions, a marquee promo banner, and category sections highlighting
+        <em>Shawarma</em>, <em>Sandwich</em>, and <em>Biryani</em>.
       </p>
 
       <h2>Structure</h2>
@@ -86,29 +84,24 @@
         A four-route Vite SPA mounted under <code>BrowserRouter</code>:
         <code>/</code> (home), <code>/itempage</code> (browse / filter), and
         <code>/login</code> / <code>/signup</code> for auth. Behind those routes sit ~13
-        small components — a <code>NavBar</code>, a <code>SearchBar</code>, a
-        <code>FoodItem</code> card, a <code>Category</code> strip, the auth forms, plus
-        the homepage composition. Roughly three quarters of the line count is CSS — the
-        identity of a restaurant site lives in the styling more than the structure.
+        small components: <code>NavBar</code>, <code>SearchBar</code>,
+        <code>FoodItem</code>, <code>Category</code>, the auth forms, and the homepage
+        sections. Roughly three quarters of the codebase is CSS.
       </p>
 
-      <h2>Honest scope</h2>
+      <h2>Scope</h2>
       <p>
-        This is a frontend-only repo. The backend was meant to live in a separate
-        Node.js stream but didn't reach the workspace, which means there's no persistence
-        layer, no real auth, and no order state surviving a reload. Treat it as a
-        UI / componentisation exercise, not a production e-commerce stack.
+        This is a frontend-only repo. The backend was meant to live in a separate Node.js
+        stream that was never integrated, so there is no persistence layer, real auth, or
+        order state surviving a reload.
       </p>
 
-      <h2>What I'd carry forward</h2>
+      <h2>Takeaway</h2>
       <p>
-        The lesson was about <em>state ownership</em>. Once a cart needs to outlive a
-        page navigation, ad-hoc <code>localStorage</code> reads from individual components
-        turn into bugs fast. A rebuild today would start with one clear source of truth
-        for cart state (Context + reducer, or Zustand) and treat each component as a
-        derived view of it — not as the place where state lives. The promo-code logic,
-        which currently sits inside the cart component, is the obvious first thing to
-        lift out.
+        Managing cart state across routes showed why a single source of truth matters.
+        Reading and writing <code>localStorage</code> from individual components gets messy
+        quickly; on a rebuild, I would centralize cart state in Context or Zustand and keep
+        promo-code logic out of the cart UI.
       </p>
     </div>
 
