@@ -6,14 +6,12 @@ I'm a third-year CS undergrad (Honours) at IIT Bombay. The site covers my projec
 
 ## What's on the site
 
-- **Eight projects** with a quick-summary popover on each card and a full writeup page per project (`assets/writeups/`):
+- **Six projects** with a quick-summary popover on each card and a full writeup page per project (`assets/writeups/`):
   - AI Chess Bot (C++17)
   - Quant backtester (Summer of Quant)
   - Freight CRM (freelance, Ocean Transworld)
-  - SAT puzzle solvers
-  - Applied cryptography labs
+  - Pseudorandom error-correcting codes (research)
   - Advanced algorithms
-  - Restaurant e-commerce frontend
   - Graph routing
 - **Two resume tracks**, SWE and Quant, as PDFs in `assets/resumes/`.
 - **Course and project reports** as PDFs in `assets/reports/`.

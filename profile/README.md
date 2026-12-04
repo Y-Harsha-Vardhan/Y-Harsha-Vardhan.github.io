@@ -60,21 +60,13 @@ Production freight-forwarding CRM for a Mumbai logistics firm. Paid freelance en
 
 ---
 
-### 4. [SAT Puzzle Solvers (CS228)](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS228-Logic/Assignments/Assignment%201)
-
-SAT-based puzzle solvers built for CS228 Logic — encode the puzzle into CNF, hand off to a SAT solver, decode the model back into a solution. Walks through the encoding choices that actually matter for solver runtime.
-
-**Stack:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-
----
-
-### 5. [Pseudorandom Error-Correcting Codes (Research)](https://y-harsha-vardhan.github.io/assets/writeups/theoretical-cryptography.html)
+### 4. [Pseudorandom Error-Correcting Codes (Research)](https://y-harsha-vardhan.github.io/assets/writeups/theoretical-cryptography.html)
 
 BTP/RnD research (Jun–Nov 2026) under Prof. Sruthi Sekar on pseudorandom codes — security notions, CPA-to-CCA lifting with hinting PRGs, and LLM watermarking. Report and slides are on the site. Grew out of the [CS409 labs](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs), where I later served as TA.
 
 ---
 
-### 6. [Advanced Algorithms (CS213)](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS213-DSA)
+### 5. [Advanced Algorithms (CS213)](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS213-DSA)
 
 CS213 DSA coursework — randomised algorithms, approximation algorithms, network flow, and competitive analysis. Writeups walk through alternatives considered and rejected, not just the chosen implementation.
 
@@ -82,15 +74,7 @@ CS213 DSA coursework — randomised algorithms, approximation algorithms, networ
 
 ---
 
-### 7. [Restaurant E-Commerce Platform](https://github.com/8787233419/e-commerce-dashboard) *(team repo)*
-
-Full-stack web app for browsing menus and managing orders. Component-state cart, modular React architecture, clean frontend/backend separation.
-
-**Stack:** ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-
----
-
-### 8. [Graph Routing (CS293 Team Project)](https://github.com/Y-Harsha-Vardhan/CS293-TeamProject)
+### 6. [Graph Routing (CS293 Team Project)](https://github.com/Y-Harsha-Vardhan/CS293-TeamProject)
 
 CS293 team project on graph routing — algorithm selection, complexity analysis, benchmarking, and a written report. One of the writeups I'm currently expanding into a deeper case study (alternatives considered, what I'd change on a rebuild).
 

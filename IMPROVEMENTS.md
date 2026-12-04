@@ -49,10 +49,9 @@ These move the project grid from "coursework with a few standouts" to "curated p
 **Why:** Chess and SoQ now carry recruiter-scannable numbers (`Beat 1500 Lichess`, `Sharpe 3.60`). The other six read as `Systems · 10 labs · C++17`, `Sudoku + Sokoban`, `React 18 · Vite` — factual but forgettable. A hiring manager repeating a card to a screener needs the *one thing* about the project. Cards without numbers get skimmed past.
 **Candidates:**
 - **Freight CRM** — already has `Live · 31 tables · 124 endpoints`. Good.
-- **SAT** — solver runtime on a hard instance; # of encodings compared.
 - **Applied Cryptography** — # of labs completed / grade / hardest attack recovered.
 - **Advanced Algorithms** — grade, or benchmark speedup vs stdlib on one representative structure.
-- **Restaurant E-Commerce** — probably not upgradeable; consider dropping to the archive or replacing (Tier C).
+- SAT and Restaurant E-Commerce cards were removed from the grid in Dec 2026 (still in git history).
 - **Graph Routing** — largest graph solved; query latency at that size.
 **You provide:** the numbers.
 **I do:** update the chips + `data-summary` if the number needs a one-line justification.
@@ -87,7 +86,7 @@ These move the project grid from "coursework with a few standouts" to "curated p
 2. For each pinned repo: a README with project title, hero image/GIF, problem statement, "how to run", and the same metric you put on the card chip.
 3. Make sure `main` has a recent commit (stale branches signal abandonment).
 
-**I can help:** writing the READMEs if you give me the raw material. Chess and SoQ already have README rewrites (git log shows recent doc commits); the coursework repos (SAT, Crypto, DSA, CS293) are the ones that need work.
+**I can help:** writing the READMEs if you give me the raw material. Chess and SoQ already have README rewrites (git log shows recent doc commits); the coursework repos (Crypto, DSA, CS293) are the ones that need work.
 **Effort:** 2-3 hours.
 **Impact:** medium-large — second-tier impression, and a recruiter absolutely does open at least one pinned repo.
 
