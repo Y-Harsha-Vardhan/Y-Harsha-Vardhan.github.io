@@ -17,7 +17,7 @@
        Without this, a back-nav that misses bfcache would show a brief flash of
        unstyled HTML against the browser's default white background before
        style.css finishes parsing. */
-    html { background-color: #08080d; color-scheme: dark; }
+    html { background-color: #0a0d12; color-scheme: dark; }
     body { margin: 0; }
     html.restoring-scroll body { opacity: 0 !important; }
   </style>
@@ -25,12 +25,12 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Harsha Vardhan - Computer Science student at IIT Bombay. Systems, algorithms, ML, and web." />
-  <meta name="theme-color" content="#08080d" />
+  <meta name="theme-color" content="#0a0d12" />
   <meta name="color-scheme" content="dark" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Harsha Vardhan - Portfolio" />
+  <meta property="og:title" content="Harsha Vardhan | CS @ IIT Bombay" />
   <meta property="og:description" content="Computer Science @ IIT Bombay. Systems, algorithms, ML, and web." />
   <meta property="og:image" content="./assets/images/my-avatar.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -50,18 +50,6 @@
 </head>
 
 <body>
-  <!-- Aurora background layers -->
-  <div class="bg-layer" aria-hidden="true">
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="grid-overlay"></div>
-    <div class="noise"></div>
-  </div>
-  <div class="top-shade" aria-hidden="true"></div>
-
-  <!-- Mouse spotlight -->
-  <div class="cursor-glow" aria-hidden="true"></div>
-
   <!-- Scroll progress bar -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -76,7 +64,7 @@
       <ul class="nav-list">
         <li><a href="#hero" class="nav-link" data-nav>Home</a></li>
         <li><a href="#about" class="nav-link" data-nav>About</a></li>
-        <li><a href="#projects" class="nav-link" data-nav>Work</a></li>
+        <li><a href="#projects" class="nav-link" data-nav>Projects</a></li>
         <li><a href="#resume" class="nav-link" data-nav>Resume</a></li>
         <li><a href="#reports" class="nav-link" data-nav>Reports</a></li>
         <li><a href="#contact" class="nav-link" data-nav>Contact</a></li>
@@ -99,21 +87,17 @@
     <section id="hero" class="hero">
       <div class="hero-inner">
         <div class="hero-left reveal">
-          <div class="status-pill">
-            <span class="pulse"></span>
-            <span>SWE / Quant / Research internships · Summer 2027</span>
-          </div>
+          <p class="hero-kicker">Open to SWE / Quant / Research internships · Summer 2027</p>
 
           <h1 class="hero-title">
-            <span class="hero-label">I'm Harsha Vardhan.</span>
-            <span class="hero-gradient">CS @ IIT Bombay.</span>
-            <span class="hero-gradient-soft">I build systems, quantitative models, and production software.</span>
+            <span class="hero-name">Harsha Vardhan</span>
           </h1>
 
           <p class="hero-sub">
-            Third-year CS undergrad. I shipped a live freight CRM for a Mumbai logistics firm,
-            placed in the top 10 of Summer of Quant, and studied pseudorandom codes under
-            Prof. Sruthi Sekar.
+            I'm a third-year CS student at IIT Bombay. Last year I shipped a freight CRM that went
+            live for a Mumbai logistics firm, tested trading strategies for Summer of Quant (top 10),
+            and read my way into a research problem: how to hide a watermark in AI-written text so
+            it survives edits.
           </p>
 
           <div class="hero-ctas">
@@ -164,23 +148,15 @@
 
         <div class="hero-right reveal">
           <div class="avatar-stage" data-tilt>
-            <div class="avatar-rings">
-              <span class="ring ring-1"></span>
-              <span class="ring ring-2"></span>
-              <span class="ring ring-3"></span>
-            </div>
-            <div class="avatar-glow"></div>
+            <svg class="avatar-art" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+              <g><line class="a-edge" x1="44.5" y1="168.9" x2="115.9" y2="56.0"/><line class="a-edge" x1="115.9" y1="56.0" x2="240.0" y2="39.0"/><line class="a-edge" x1="240.0" y1="39.0" x2="366.2" y2="59.8"/><line class="a-edge" x1="366.2" y1="59.8" x2="435.0" y2="176.7"/><line class="a-edge" x1="435.0" y1="176.7" x2="457.3" y2="294.2"/><line class="a-edge" x1="457.3" y1="294.2" x2="365.6" y2="400.8"/><line class="a-edge" x1="365.6" y1="400.8" x2="217.1" y2="457.8"/><line class="a-edge" x1="217.1" y1="457.8" x2="81.4" y2="373.1"/><line class="a-edge" x1="81.4" y1="373.1" x2="17.2" y2="271.3"/><line class="a-edge" x1="17.2" y1="271.3" x2="44.5" y2="168.9"/><line class="a-edge" x1="44.5" y1="168.9" x2="240.0" y2="39.0"/><line class="a-edge" x1="240.0" y1="39.0" x2="435.0" y2="176.7"/><line class="a-edge" x1="435.0" y1="176.7" x2="365.6" y2="400.8"/><line class="a-edge" x1="365.6" y1="400.8" x2="81.4" y2="373.1"/><line class="a-edge" x1="81.4" y1="373.1" x2="44.5" y2="168.9"/></g>
+              <polyline class="a-path" points="366.2,59.8 435.0,176.7 457.3,294.2 365.6,400.8 217.1,457.8"/>
+              <g><circle class="a-node" cx="44.5" cy="168.9" r="3.2"/><circle class="a-node" cx="115.9" cy="56.0" r="3.2"/><circle class="a-node" cx="240.0" cy="39.0" r="3.2"/><circle class="a-node on" cx="366.2" cy="59.8" r="4"/><circle class="a-node on" cx="435.0" cy="176.7" r="4"/><circle class="a-node on" cx="457.3" cy="294.2" r="4"/><circle class="a-node on" cx="365.6" cy="400.8" r="4"/><circle class="a-node on" cx="217.1" cy="457.8" r="4"/><circle class="a-node" cx="81.4" cy="373.1" r="3.2"/><circle class="a-node" cx="17.2" cy="271.3" r="3.2"/></g>
+              <g><circle class="a-bit1" cx="424.0" cy="240.0" r="2.3"/><circle class="a-bit0" cx="423.5" cy="253.8" r="1.4"/><circle class="a-bit1" cx="421.9" cy="267.4" r="2.3"/><circle class="a-bit0" cx="419.4" cy="280.9" r="1.4"/><circle class="a-bit1" cx="415.8" cy="294.2" r="2.3"/><circle class="a-bit1" cx="411.3" cy="307.2" r="2.3"/><circle class="a-bit1" cx="405.8" cy="319.8" r="2.3"/><circle class="a-bit0" cx="399.3" cy="332.0" r="1.4"/><circle class="a-bit0" cx="392.0" cy="343.7" r="1.4"/><circle class="a-bit0" cx="383.9" cy="354.7" r="1.4"/><circle class="a-bit0" cx="374.9" cy="365.2" r="1.4"/><circle class="a-bit1" cx="365.2" cy="374.9" r="2.3"/><circle class="a-bit1" cx="354.7" cy="383.9" r="2.3"/><circle class="a-bit0" cx="343.7" cy="392.0" r="1.4"/><circle class="a-bit0" cx="332.0" cy="399.3" r="1.4"/><circle class="a-bit0" cx="319.8" cy="405.8" r="1.4"/><circle class="a-bit0" cx="307.2" cy="411.3" r="1.4"/><circle class="a-bit1" cx="294.2" cy="415.8" r="2.3"/><circle class="a-bit1" cx="280.9" cy="419.4" r="2.3"/><circle class="a-bit0" cx="267.4" cy="421.9" r="1.4"/><circle class="a-bit0" cx="253.8" cy="423.5" r="1.4"/><circle class="a-bit0" cx="240.0" cy="424.0" r="1.4"/><circle class="a-bit1" cx="226.2" cy="423.5" r="2.3"/><circle class="a-bit0" cx="212.6" cy="421.9" r="1.4"/><circle class="a-bit1" cx="199.1" cy="419.4" r="2.3"/><circle class="a-bit1" cx="185.8" cy="415.8" r="2.3"/><circle class="a-bit1" cx="172.8" cy="411.3" r="2.3"/><circle class="a-bit1" cx="160.2" cy="405.8" r="2.3"/><circle class="a-bit1" cx="148.0" cy="399.3" r="2.3"/><circle class="a-bit0" cx="136.3" cy="392.0" r="1.4"/><circle class="a-bit1" cx="125.3" cy="383.9" r="2.3"/><circle class="a-bit0" cx="114.8" cy="374.9" r="1.4"/><circle class="a-bit0" cx="105.1" cy="365.2" r="1.4"/><circle class="a-bit1" cx="96.1" cy="354.7" r="2.3"/><circle class="a-bit1" cx="88.0" cy="343.7" r="2.3"/><circle class="a-bit0" cx="80.7" cy="332.0" r="1.4"/><circle class="a-bit0" cx="74.2" cy="319.8" r="1.4"/><circle class="a-bit1" cx="68.7" cy="307.2" r="2.3"/><circle class="a-bit0" cx="64.2" cy="294.2" r="1.4"/><circle class="a-bit1" cx="60.6" cy="280.9" r="2.3"/><circle class="a-bit1" cx="58.1" cy="267.4" r="2.3"/><circle class="a-bit1" cx="56.5" cy="253.8" r="2.3"/><circle class="a-bit1" cx="56.0" cy="240.0" r="2.3"/><circle class="a-bit1" cx="56.5" cy="226.2" r="2.3"/><circle class="a-bit0" cx="58.1" cy="212.6" r="1.4"/><circle class="a-bit1" cx="60.6" cy="199.1" r="2.3"/><circle class="a-bit0" cx="64.2" cy="185.8" r="1.4"/><circle class="a-bit1" cx="68.7" cy="172.8" r="2.3"/><circle class="a-bit1" cx="74.2" cy="160.2" r="2.3"/><circle class="a-bit0" cx="80.7" cy="148.0" r="1.4"/><circle class="a-bit1" cx="88.0" cy="136.3" r="2.3"/><circle class="a-bit0" cx="96.1" cy="125.3" r="1.4"/><circle class="a-bit1" cx="105.1" cy="114.8" r="2.3"/><circle class="a-bit0" cx="114.8" cy="105.1" r="1.4"/><circle class="a-bit1" cx="125.3" cy="96.1" r="2.3"/><circle class="a-bit1" cx="136.3" cy="88.0" r="2.3"/><circle class="a-bit1" cx="148.0" cy="80.7" r="2.3"/><circle class="a-bit1" cx="160.2" cy="74.2" r="2.3"/><circle class="a-fix" cx="160.2" cy="74.2" r="5"/><circle class="a-bit0" cx="172.8" cy="68.7" r="1.4"/><circle class="a-bit1" cx="185.8" cy="64.2" r="2.3"/><circle class="a-fix" cx="185.8" cy="64.2" r="5"/><circle class="a-bit0" cx="199.1" cy="60.6" r="1.4"/><circle class="a-bit1" cx="212.6" cy="58.1" r="2.3"/><circle class="a-bit1" cx="226.2" cy="56.5" r="2.3"/><circle class="a-bit1" cx="240.0" cy="56.0" r="2.3"/><circle class="a-bit0" cx="253.8" cy="56.5" r="1.4"/><circle class="a-bit1" cx="267.4" cy="58.1" r="2.3"/><circle class="a-fix" cx="267.4" cy="58.1" r="5"/><circle class="a-bit0" cx="280.9" cy="60.6" r="1.4"/><circle class="a-bit0" cx="294.2" cy="64.2" r="1.4"/><circle class="a-bit0" cx="307.2" cy="68.7" r="1.4"/><circle class="a-bit1" cx="319.8" cy="74.2" r="2.3"/><circle class="a-bit1" cx="332.0" cy="80.7" r="2.3"/><circle class="a-bit1" cx="343.7" cy="88.0" r="2.3"/><circle class="a-fix" cx="343.7" cy="88.0" r="5"/><circle class="a-bit0" cx="354.7" cy="96.1" r="1.4"/><circle class="a-bit1" cx="365.2" cy="105.1" r="2.3"/><circle class="a-bit0" cx="374.9" cy="114.8" r="1.4"/><circle class="a-bit1" cx="383.9" cy="125.3" r="2.3"/><circle class="a-fix" cx="383.9" cy="125.3" r="5"/><circle class="a-bit0" cx="392.0" cy="136.3" r="1.4"/><circle class="a-bit0" cx="399.3" cy="148.0" r="1.4"/><circle class="a-bit1" cx="405.8" cy="160.2" r="2.3"/><circle class="a-bit1" cx="411.3" cy="172.8" r="2.3"/><circle class="a-bit0" cx="415.8" cy="185.8" r="1.4"/><circle class="a-bit0" cx="419.4" cy="199.1" r="1.4"/><circle class="a-bit0" cx="421.9" cy="212.6" r="1.4"/><circle class="a-bit1" cx="423.5" cy="226.2" r="2.3"/></g>
+            </svg>
             <figure class="avatar-frame">
               <img src="./assets/images/my-avatar.jpeg" alt="Harsha Vardhan" />
             </figure>
-            <div class="avatar-chip avatar-chip--top">
-              <ion-icon name="code-slash-outline"></ion-icon>
-              <span>Engineer</span>
-            </div>
-            <div class="avatar-chip avatar-chip--bottom">
-              <ion-icon name="sparkles-outline"></ion-icon>
-              <span>IIT Bombay</span>
-            </div>
           </div>
         </div>
       </div>
@@ -197,17 +173,16 @@
         <span class="eyebrow"><span class="eyebrow-dot"></span>About</span>
         <h2 class="section-title">A short version of the longer story.</h2>
         <p class="section-lead">
-          I'm a Computer Science (Honours) student at IIT Bombay. Recently I built and deployed a
-          production CRM, a backtester that placed top 10 in Summer of Quant, and a C++ chess
-          engine, and I spent a semester reading research on pseudorandom codes. I like software
-          that holds up under real use, and I like knowing how it works underneath.
+          I like software that holds up under real use, and I like knowing how it works
+          underneath. That keeps pulling me toward systems, cryptography and quant. Outside code,
+          I take courses in philosophy, economics and innovation.
         </p>
       </div>
 
       <div class="bento" data-spotlight-group>
         <article class="bento-card bento-card--lg reveal" data-spotlight>
           <header class="bento-head">
-            <div class="bento-icon"><ion-icon name="terminal-outline"></ion-icon></div>
+            <div class="bento-icon"><ion-icon name="layers-outline"></ion-icon></div>
             <h3>What I work on</h3>
           </header>
           <ul class="work-list">
@@ -215,7 +190,7 @@
               <div class="work-icon"><img src="./assets/images/icon-design.svg" alt="" /></div>
               <div>
                 <h4>Problem Solving &amp; Algorithms</h4>
-                <p>300+ competitive programming problems (Codeforces <code>limitless__</code>), with a focus on time and memory efficiency.</p>
+                <p>I solve contest problems on Codeforces (<a class="inline-link" href="https://codeforces.com/profile/limitless__" target="_blank" rel="noopener"><code>limitless__</code></a>), 300+ so far. The fun part is finding the approach that fits the time and memory limits.</p>
               </div>
             </li>
             <li>
@@ -240,7 +215,27 @@
               </div>
             </li>
           </ul>
-          <p class="work-footnote">Also: TA for CS409 Introduction to Cryptography. Now focusing on systems and ML.</p>
+          <div class="oss">
+            <div class="oss-head">
+              <h4 class="oss-title"><ion-icon name="logo-github"></ion-icon>Open source</h4>
+              <a class="oss-profile" href="https://github.com/Y-Harsha-Vardhan" target="_blank" rel="noopener noreferrer">GitHub profile <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+            <a class="oss-feature" href="https://github.com/KuchiSofts/vlc-redesign/pull/391" target="_blank" rel="noopener">
+              <span class="oss-meta"><span>VLC 4 fork · C++</span><span class="oss-pr">#391 merged <ion-icon name="arrow-forward-outline"></ion-icon></span></span>
+              <strong>Fixed "watch from the start" on live TV in VLC</strong>
+              <dl>
+                <div><dt>Problem</dt><dd>Replaying a past programme builds a web address from a template, filling in the start time and length. Two of those steps ran in the wrong order, so the address came out broken and the replay failed.</dd></div>
+                <div><dt>Fix</dt><dd>Put the steps in the right order, and handled one value the code had missed.</dd></div>
+                <div><dt>Proof</dt><dd>Wrote a test that failed before and passes now, then tried it in the real app: an error before, plays after.</dd></div>
+              </dl>
+              <em>Maintainer: “a good catch”. They are fixing the same bug in their other apps.</em>
+            </a>
+            <p class="oss-more">Also merged:
+              <a href="https://github.com/KuchiSofts/vlc-redesign/pull/390" target="_blank" rel="noopener">VLC Linux build guide</a> ·
+              <a href="https://github.com/JJordan0C/owlr-ai/pull/88" target="_blank" rel="noopener">owlr-ai CLI docs</a>
+            </p>
+          </div>
+          <p class="work-footnote">Teaching: TA for CS409 Introduction to Cryptography, Aug – Nov 2026.</p>
         </article>
 
         <article class="bento-card reveal" data-spotlight>
@@ -249,13 +244,11 @@
             <h3>Currently</h3>
           </header>
           <p class="bento-body">
-            B.Tech CSE @ IIT Bombay (2024-2028). Exploring full-stack engineering, cryptography,
-            and quantitative systems.
+            B.Tech CSE (Honours) at IIT Bombay <span class="nowrap">(2024–2028)</span>.
           </p>
           <ul class="kv-list">
             <li><span>Location</span><b>Mumbai, India</b></li>
             <li><span>Focus</span><b>Systems · ML</b></li>
-            <li><span>Honours</span><b>Computer Science</b></li>
             <li><span>Looking for</span><b>SWE / Quant / Research internships</b></li>
           </ul>
         </article>
@@ -266,14 +259,14 @@
             <h3>Highlights</h3>
           </header>
           <ul class="stat-list">
-            <li><b>Top 10</b><span>Summer of Quant '25</span></li>
+            <li><b>AIR 170</b><span>JEE Advanced '24</span></li>
             <li class="stat-cf" data-cf-handle="limitless__">
               <a class="stat-cf-link" href="https://codeforces.com/profile/limitless__" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">
                 <b data-cf-rating>--</b>
                 <span data-cf-rank>Codeforces · loading…</span>
               </a>
             </li>
-            <li><b>AIR 170</b><span>JEE Advanced '24</span></li>
+            <li><b>Top 10</b><span>Summer of Quant '25</span></li>
           </ul>
         </article>
       </div>
@@ -317,10 +310,10 @@
     <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="section-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Selected work</span>
-        <h2 class="section-title">Projects across systems, ML, and the web.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Selected projects</span>
+        <h2 class="section-title">Projects, research, and open&nbsp;source.</h2>
         <p class="section-lead">
-          A mix of coursework, freelance work, and personal builds. Click any card for a quick
+          A mix of coursework, freelance work, research, and open source. Click any card for a quick
           summary, or open the full writeup and source code.
         </p>
       </div>
@@ -332,6 +325,7 @@
         <li><button class="filter-btn" data-filter="web">Web</button></li>
         <li><button class="filter-btn" data-filter="quant">Quant</button></li>
         <li><button class="filter-btn" data-filter="research">Research</button></li>
+        <li><button class="filter-btn" data-filter="open source">Open source</button></li>
       </ul>
 
       <ul class="project-grid" data-spotlight-group>
@@ -359,7 +353,7 @@
             data-summary="A Python framework that takes trading signals plus historical price data, simulates trades bar-by-bar, and reports a dozen metrics covering profit, Sharpe ratio, and drawdowns. Built for Summer of Quant; the strategy placed in the Top 10.">
           <a href="./assets/writeups/quant-backtester.html" rel="noopener noreferrer">
             <figure class="project-media">
-              <img src="./assets/images/quant.png" alt="Quantitative Trading Models" loading="lazy" />
+              <img src="./assets/images/quant.png" alt="Quantitative Trading Backtester" loading="lazy" />
               <span class="project-action"><ion-icon name="eye-outline"></ion-icon></span>
             </figure>
             <div class="project-body">
@@ -367,7 +361,7 @@
                 <span class="project-tag">Quant</span>
                 <span class="project-metric">Top 10 SoQ '25 · Sharpe 3.60</span>
               </div>
-              <h3>Quantitative Trading Models</h3>
+              <h3>Quantitative Trading Backtester</h3>
               <p>Signal generation, backtesting, and risk-managed strategies.</p>
             </div>
           </a>
@@ -387,7 +381,7 @@
                 <span class="project-metric">Live · team of 4 · ~50 of 124 endpoints</span>
               </div>
               <h3>Freight CRM</h3>
-              <p>Production CRM for a Mumbai logistics firm: SPA framework, enquiry board, dispatch, rates, and L1.</p>
+              <p>Production CRM for a Mumbai logistics firm: SPA framework, enquiry board, dispatch, and rates.</p>
             </div>
           </a>
         </li>
@@ -411,25 +405,6 @@
         </li>
 
         <li class="project-card reveal" data-category="systems" data-spotlight
-            data-source="https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS213-DSA"
-            data-summary="Ten C++ labs implementing core data structures and algorithms from scratch, including balanced trees, divide-and-conquer matrix multiplication, custom hash maps, leftist heaps, tries, and MSTs.">
-          <a href="./assets/writeups/advanced-algorithms.html" rel="noopener noreferrer">
-            <figure class="project-media">
-              <img src="./assets/images/algorithm.jpg" alt="Algorithms" loading="lazy" />
-              <span class="project-action"><ion-icon name="eye-outline"></ion-icon></span>
-            </figure>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-tag">Systems</span>
-                <span class="project-metric">10 labs · ~10K LOC C++17</span>
-              </div>
-              <h3>Advanced Algorithm Implementations</h3>
-              <p>Red-Black trees, Strassen multiplication, optimized hash tables.</p>
-            </div>
-          </a>
-        </li>
-
-        <li class="project-card reveal" data-category="systems" data-spotlight
             data-source="https://github.com/Y-Harsha-Vardhan/CS293-TeamProject"
             data-summary="A three-phase C++ simulation of real-world routing systems inspired by Google Maps and Zomato. Covers dynamic shortest-path queries, diverse alternative routes, and multi-order delivery scheduling with disruptions.">
           <a href="./assets/writeups/graph-routing.html" rel="noopener noreferrer">
@@ -447,6 +422,25 @@
             </div>
           </a>
         </li>
+
+        <li class="project-card reveal" data-category="open source" data-spotlight
+            data-source="https://github.com/Y-Harsha-Vardhan"
+            data-summary="Nine merged pull requests in four public projects: Live TV replay fixes and Linux build docs for a VLC 4 fork (C++), docs and tests for owlr-ai (Rust, TypeScript), an i18n fix for elmo, and input validation for system-design-mastery (Python). Each one checked and written up with what was and was not tested.">
+          <a href="./assets/writeups/open-source.html" rel="noopener noreferrer">
+            <figure class="project-media">
+              <img src="./assets/images/open-source.png" alt="List of merged pull requests" loading="lazy" />
+              <span class="project-action"><ion-icon name="eye-outline"></ion-icon></span>
+            </figure>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-tag">Open source</span>
+                <span class="project-metric">9 merged PRs · 4 projects</span>
+              </div>
+              <h3>Open-source contributions</h3>
+              <p>Fixes in a VLC 4 fork (C++), plus docs, tests and bug fixes in owlr-ai, elmo and more.</p>
+            </div>
+          </a>
+        </li>
       </ul>
     </section>
 
@@ -455,7 +449,7 @@
       <div class="section-head reveal">
         <span class="eyebrow"><span class="eyebrow-dot"></span>Resume</span>
         <h2 class="section-title">Education, experience, and skills.</h2>
-        <p class="section-lead">A snapshot of where I've been and what I'm building toward.</p>
+        <p class="section-lead">Download the version that fits the role.</p>
         <div class="resume-download-group">
           <a href="assets/resumes/SOFTWARE.pdf" class="resume-download" download target="_blank" rel="noopener">
             <ion-icon name="download-outline"></ion-icon>
@@ -486,16 +480,16 @@
             </h3>
             <ol class="tline">
               <li>
-                <span class="tline-year">2024 - 2028</span>
+                <span class="tline-year">2024 – 2028</span>
                 <div class="tline-card">
                   <h4>B.Tech in Computer Science &amp; Engineering <span class="tline-badge">Honours in CS</span></h4>
                   <span class="tline-org">Indian Institute of Technology, Bombay</span>
-                  <p>Coursework spans operating systems, computer architecture, applied cryptography, algorithms, and machine learning.</p>
+                  <p>Coursework spans operating systems, computer architecture, cryptography, algorithms, and machine learning.</p>
                   <div class="tline-tags"><span>Systems</span><span>Algorithms</span><span>Crypto</span><span>ML</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">2022 - 2024</span>
+                <span class="tline-year">2022 – 2024</span>
                 <div class="tline-card">
                   <h4>Intermediate (Class XII), CBSE</h4>
                   <span class="tline-org">Narayana Junior College</span>
@@ -512,6 +506,26 @@
                 </div>
               </li>
             </ol>
+
+            <div class="courses">
+              <h4 class="courses-title">Beyond CS</h4>
+              <dl class="courses-list courses-list--themes">
+                <div><dt>Mind &amp; philosophy</dt><dd>
+                  <span>Philosophy of Mind <a class="doc-link" href="./assets/reports/nonCS/Philosophy_Writeup-merged.pdf" target="_blank" rel="noopener noreferrer" aria-label="Chinese Room write-up (PDF, 0.9 MB)" title="Chinese Room write-up (PDF, 5.4 MB)"><ion-icon name="document-text-outline"></ion-icon>PDF</a></span>
+                  <span>Indian Philosophy</span>
+                </dd></div>
+                <div><dt>Economics &amp; society</dt><dd>
+                  <span>Capitalism: Theories, Histories, Varieties</span>
+                  <span>Economics</span>
+                </dd></div>
+                <div><dt>Innovation &amp; building</dt><dd>
+                  <span>Managing Technological Innovation <a class="doc-link" href="./assets/reports/nonCS/ENT_607_Project_Report-merged-compressed.pdf" target="_blank" rel="noopener noreferrer" aria-label="Fail Fast report (PDF, 267 KB)" title="Fail Fast report (PDF, 267 KB)"><ion-icon name="document-text-outline"></ion-icon>PDF</a></span>
+                  <span>Design Thinking for Innovation</span>
+                  <span>Innovation &amp; Entrepreneurship <a class="doc-link" href="./assets/reports/nonCS/ENT%20101%20Project%20-%20Grofers.pdf" target="_blank" rel="noopener noreferrer" aria-label="Grofers case study (PDF, 1.3 MB)" title="Grofers case study (PDF, 2.3 MB)"><ion-icon name="document-text-outline"></ion-icon>PDF</a></span>
+                </dd></div>
+              </dl>
+              <p class="courses-key">Courses I chose beyond the CS requirements. The full list is in the résumé.</p>
+            </div>
           </div>
 
           <div class="resume-panel" data-panel="experience">
@@ -520,57 +534,39 @@
             </h3>
             <ol class="tline">
               <li>
-                <span class="tline-year">Aug 2026 - Present</span>
+                <span class="tline-year">Aug – Nov 2026</span>
                 <div class="tline-card">
                   <h4>Teaching Assistant · CS409 Introduction to Cryptography</h4>
                   <span class="tline-org">IIT Bombay · Prof. Sruthi Sekar</span>
-                  <p>Run tutorials and doubt sessions and help students with cryptography concepts and lab assignments.</p>
+                  <p>Ran tutorials and doubt sessions and helped students with cryptography concepts and lab assignments.</p>
                   <div class="tline-tags"><span>Crypto</span><span>Teaching</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">Jun - Nov 2026</span>
+                <span class="tline-year">Jun – Nov 2026</span>
                 <div class="tline-card">
                   <h4>Cryptography Research · Pseudorandom Codes</h4>
                   <span class="tline-org">IIT Bombay · Prof. Sruthi Sekar</span>
-                  <p>BTP/RnD reading project on pseudorandom error-correcting codes, done with a partner: security notions, CPA-to-CCA lifting with hinting PRGs, and applications to LLM watermarking. Read the core papers and presented the work in a report and talk.</p>
+                  <p>RnD reading project on pseudorandom error-correcting codes, done with a partner: security notions, CPA-to-CCA lifting with hinting PRGs, and applications to LLM watermarking. Read the core papers and presented the work in a report and talk.</p>
                   <div class="tline-tags"><span>Cryptography</span><span>PRCs</span><span>Watermarking</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">May - Jun 2026</span>
+                <span class="tline-year">May – Jun 2026</span>
                 <div class="tline-card">
                   <h4>Freight CRM · Freelance Software Engineer</h4>
                   <span class="tline-org">Ocean Transworld Logistics · Mumbai</span>
-                  <p>Paid ~5-week engagement in a team of four. Built the React 19 SPA framework the team worked on, along with email drafts, the Kanban and timeline enquiry board, sea and air enquiry forms, agent dispatch with an IMAP reminder loop, and the rates table with L1 freeze and margin calculator (~50 of 124 endpoints, 13 of 31 tables). <b>Live deployment.</b></p>
+                  <p>Paid five-week engagement in a team of four. Built the React 19 front-end framework and shipped the email-drafts pipeline, enquiry board, sea and air freight forms, agent dispatch, and rates with a margin calculator (~50 of 124 endpoints, 13 of 31 tables). <b class="tline-note">Live in production.</b></p>
                   <div class="tline-tags"><span>React 19</span><span>Node/Express</span><span>SQLite</span><span>GCP</span></div>
                 </div>
               </li>
               <li>
-                <span class="tline-year">Jun - Jul 2025</span>
+                <span class="tline-year">Jun – Jul 2025</span>
                 <div class="tline-card">
                   <h4>Quantitative Modeling &amp; Trading Systems</h4>
                   <span class="tline-org">Summer of Quant · IIT Bombay</span>
-                  <p>Stochastic processes, Markov chains, and time-series analysis applied to trading. Designed strategies with signal generation, risk management, and backtesting. <b>Ranked top 10.</b></p>
+                  <p>Stochastic processes, Markov chains, and time-series analysis applied to trading. Designed strategies with signal generation, risk management, and backtesting. <b class="tline-note">Ranked top 10.</b></p>
                   <div class="tline-tags"><span>Quant</span><span>Time series</span><span>Backtesting</span></div>
-                </div>
-              </li>
-              <li>
-                <span class="tline-year">2024 - Present</span>
-                <div class="tline-card">
-                  <h4>Systems &amp; Algorithm Engineering</h4>
-                  <span class="tline-org">Course &amp; Self Projects</span>
-                  <p>Implemented advanced data structures including Red-Black Trees and optimized hash tables. Built performance-focused algorithms such as Strassen's matrix multiplication with benchmarking.</p>
-                  <div class="tline-tags"><span>DSA</span><span>Performance</span><span>C/C++</span></div>
-                </div>
-              </li>
-              <li>
-                <span class="tline-year">2024 - Present</span>
-                <div class="tline-card">
-                  <h4>Full-Stack &amp; Systems Projects</h4>
-                  <span class="tline-org">Personal &amp; Course Projects</span>
-                  <p>React, Node.js, and Python. Built real-time systems, automation tools, and AI-driven applications emphasizing robustness, modularity, and maintainability.</p>
-                  <div class="tline-tags"><span>React</span><span>Node</span><span>Python</span></div>
                 </div>
               </li>
             </ol>
@@ -632,7 +628,7 @@
     <!-- REPORTS -->
     <section id="reports" class="section">
       <div class="section-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Writing</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Reports</span>
         <h2 class="section-title">Technical reports.</h2>
         <p class="section-lead">Selected long-form write-ups from coursework and research.</p>
       </div>
@@ -646,7 +642,7 @@
           <div class="report-meta" data-topic="systems"><span>Systems / Algorithms</span><i></i><time datetime="2025-11-22">Nov 22, 2025</time></div>
           <h3>Graph-Based Routing System Simulation</h3>
           <p>Built a modular graph routing system in C++ supporting shortest paths, k-shortest paths, heuristics, and constrained delivery scheduling, benchmarked on large graphs.</p>
-          <span class="report-link report-link--lg">Read full PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
+          <span class="report-link report-link--lg">Read report (PDF) <ion-icon name="arrow-forward-outline"></ion-icon></span>
         </div>
       </a>
 
@@ -658,7 +654,7 @@
               <div class="report-meta" data-topic="quant"><span>Quant / Data Science</span><i></i><time datetime="2025-07-28">Jul 28, 2025</time></div>
               <h3>Quantitative Trading Strategy Design</h3>
               <p>Stochastic processes and time-series analysis applied to backtested trading strategies with robust risk management.</p>
-              <span class="report-link">Read PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
+              <span class="report-link">Read report (PDF) <ion-icon name="arrow-forward-outline"></ion-icon></span>
             </div>
           </a>
         </li>
@@ -668,21 +664,21 @@
             <figure><img src="./assets/reports/images/crypto.jpg" alt="" loading="lazy" /></figure>
             <div class="report-tile-body">
               <div class="report-meta" data-topic="security"><span>Coursework / Cryptography</span><i></i><time datetime="2025-11-01">Nov 1, 2025</time></div>
-              <h3>CS409 Lab Report: Applied Cryptography &amp; Exploits</h3>
+              <h3>CS409 Lab Report: Cryptography Exploits</h3>
               <p>CTR keystream reuse, timing side-channels, and hash collision constructions on real protocols.</p>
-              <span class="report-link">Read PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
+              <span class="report-link">Read report (PDF) <ion-icon name="arrow-forward-outline"></ion-icon></span>
             </div>
           </a>
         </li>
 
         <li class="report-tile reveal" data-spotlight>
-          <a href="./assets/writeups/theoretical-cryptography.html">
+          <a href="./assets/reports/rnd_PRC.pdf" target="_blank" rel="noopener noreferrer">
             <figure><img src="./assets/reports/images/rnd_prc.jpg" alt="" loading="lazy" /></figure>
             <div class="report-tile-body">
               <div class="report-meta" data-topic="security"><span>Research / Crypto</span><i></i><time datetime="2026-11-30">Nov 30, 2026</time></div>
               <h3>Pseudorandom Error-Correcting Codes</h3>
-              <p>CPA-to-CCA lifting for pseudorandom codes, and why the inner PKE layer is needed. Report and slides.</p>
-              <span class="report-link">Read writeup <ion-icon name="arrow-forward-outline"></ion-icon></span>
+              <p>CPA-to-CCA lifting for pseudorandom codes, and why the inner PKE layer is needed.</p>
+              <span class="report-link">Read report (PDF) <ion-icon name="arrow-forward-outline"></ion-icon></span>
             </div>
           </a>
         </li>
@@ -694,7 +690,7 @@
               <div class="report-meta" data-topic="logic"><span>Logic / Sokoban</span><i></i><time datetime="2025-08-24">Aug 24, 2025</time></div>
               <h3>SAT-Based Sokoban Solver</h3>
               <p>Encoded Sokoban as SAT with efficient constraint formulations and solver optimizations.</p>
-              <span class="report-link">Read PDF <ion-icon name="arrow-forward-outline"></ion-icon></span>
+              <span class="report-link">Read report (PDF) <ion-icon name="arrow-forward-outline"></ion-icon></span>
             </div>
           </a>
         </li>
@@ -706,20 +702,19 @@
     <section id="contact" class="section">
       <div class="section-head reveal">
         <span class="eyebrow"><span class="eyebrow-dot"></span>Contact</span>
-        <h2 class="section-title">Let's build something together.</h2>
-        <p class="section-lead">Whether it's a project, an internship, or just a quick hello, feel free to reach out.</p>
+        <h2 class="section-title">Get in touch.</h2>
+        <p class="section-lead">Email me about internships or projects. I reply within a day.</p>
       </div>
 
       <div class="contact-shell reveal">
         <aside class="contact-panel">
           <div class="contact-panel-bg" aria-hidden="true"></div>
           <div class="contact-panel-inner">
-            <span class="status-pill"><span class="pulse"></span><span>Replies within 24h</span></span>
 
             <h3 class="contact-headline">
               Have an <em>idea</em>, a <em>role</em>, or just want to <em>chat</em>?
             </h3>
-            <p class="contact-sub">Email is the best way to reach me. I read every message and usually reply within a day.</p>
+            <p class="contact-sub">Email is the best way to reach me.</p>
 
             <ul class="contact-list">
               <li>
@@ -768,7 +763,7 @@
             <div class="success-tick"><ion-icon name="checkmark-outline"></ion-icon></div>
             <div>
               <b>Message sent.</b>
-              <span>I'll get back to you within a day.</span>
+              <span>Thanks for reaching out.</span>
             </div>
           </div>
         </form>
@@ -798,7 +793,7 @@
 
       <dl class="footer-meta">
         <div class="footer-meta-item">
-          <dt>Currently</dt>
+          <dt>Location</dt>
           <dd>Mumbai, India · IST</dd>
         </div>
         <div class="footer-meta-item">
@@ -819,7 +814,7 @@
 
     <div class="footer-bottom">
       <p>© <span data-year></span> Harsha Vardhan.</p>
-      <p class="footer-fineprint">Designed in the open. <a href="#hero">Back to top ↑</a></p>
+      <p class="footer-fineprint"><a href="#hero">Back to top ↑</a></p>
     </div>
   </footer>
 

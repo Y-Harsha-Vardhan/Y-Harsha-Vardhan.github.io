@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>html{background-color:#0a0d12;color-scheme:dark}body{margin:0}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Merged open-source pull requests by Harsha Vardhan: Live TV replay fixes and Linux build docs for a VLC 4 fork, docs and tests for owlr-ai, an i18n fix for elmo, and input validation for system-design-mastery." />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Open-source contributions | Harsha Vardhan</title>
+  <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/writeup.css" />
+</head>
+
+<body>
+
+  <nav class="writeup-nav">
+    <a href="../../index.html#projects" class="back-link" data-back>
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      Back to projects
+    </a>
+    <div class="writeup-actions">
+      <button type="button" class="copy-link-btn" data-copy-link aria-label="Copy link to this writeup">
+        <ion-icon name="link-outline"></ion-icon><span>Copy link</span>
+      </button>
+      <span class="brand">Harsha<span style="color: var(--blue-bright);">.</span></span>
+    </div>
+  </nav>
+
+  <main class="writeup">
+    <span class="writeup-eyebrow">Open source · Dec 2026</span>
+    <h1>Open-source contributions</h1>
+    <p class="writeup-lede">
+      Nine merged pull requests in four public projects, from a C++ fix in a VLC 4 fork to
+      documentation, tests and input checks in Rust, TypeScript and Python projects. In each
+      one I read the existing code first, kept the change small, and wrote down what I had and
+      had not tested.
+    </p>
+    <dl class="writeup-spec">
+      <dt>Profile</dt>
+      <dd><a href="https://github.com/Y-Harsha-Vardhan" target="_blank" rel="noopener noreferrer">github.com/Y-Harsha-Vardhan</a></dd>
+      <dt>Merged</dt>
+      <dd>9 pull requests in 4 projects, 18&ndash;23 Dec 2026</dd>
+      <dt>Languages</dt>
+      <dd>C++, Rust, TypeScript, Python, Markdown</dd>
+      <dt>Status</dt>
+      <dd>As of 23 Dec 2026. Open pull requests are listed at the end.</dd>
+    </dl>
+
+    <div class="writeup-body">
+      <h2>VLC 4 fork: Live TV replay</h2>
+      <p>
+        <a href="https://github.com/KuchiSofts/vlc-redesign" target="_blank" rel="noopener noreferrer">vlc-redesign</a>
+        is an unofficial VLC 4 fork with a new interface. Its Live TV feature can replay a past
+        programme by building a web address from a template that holds placeholders such as
+        <code>${timestamp}</code> and <code>${duration}</code>.
+      </p>
+      <h3><a href="https://github.com/KuchiSofts/vlc-redesign/pull/391" target="_blank" rel="noopener noreferrer">#391</a> &middot; Catch-up addresses (merged 23 Dec)</h3>
+      <ul>
+        <li><strong>Problem:</strong> <code>fillTemplate</code> in <code>modules/misc/iptv/playlist.cpp</code>
+            replaced <code>{duration}</code> before <code>${duration}</code>, so a <code>$</code>
+            stayed in the address. <code>${offset}</code> and <code>${timestamp}</code> broke the
+            same way, <code>${timestamp}</code> also got the programme's start instead of the
+            current time, and <code>${now}</code> was not handled at all. I found it by reading the code.</li>
+        <li><strong>Fix:</strong> replace the <code>${&hellip;}</code> forms first and add <code>${now}</code>.
+            A new check in <code>extras/juxtopposed/iptv-parsers.cpp</code> and a changelog line.</li>
+        <li><strong>Tested:</strong> the check fails before the fix and passes after. I compared the
+            old and new code on 76 cases, and only the four broken placeholders differ. In the real
+            app, &ldquo;Watch from the start&rdquo; against a local server gave a 404 before and plays now.</li>
+        <li><strong>Not tested:</strong> a real provider's archive.</li>
+        <li><strong>Outcome:</strong> the maintainer called it &ldquo;a good catch&rdquo;, found the same
+            bug in their Android and Samsung TV apps, and said they are fixing it there too, with credit.</li>
+      </ul>
+      <h3><a href="https://github.com/KuchiSofts/vlc-redesign/pull/390" target="_blank" rel="noopener noreferrer">#390</a> &middot; Linux build guide (merged 22 Dec)</h3>
+      <p>
+        The build guide said the Linux script had not been run in a long time and was unsupported,
+        while the workflow that builds the Linux release packages uses it. I added the Linux steps,
+        a row in the workflow table and a macOS pointer, after a full Docker build on Ubuntu 26.04:
+        the app played a clip in the GUI on a virtual screen, a one-file rebuild took 18 seconds, and the
+        AppImage, .deb and .rpm packages were produced. ARM64, the macOS script and installing the
+        .deb or .rpm were not tested, and the PR says so.
+      </p>
+
+      <h2>owlr-ai: docs and tests</h2>
+      <p>
+        <a href="https://github.com/JJordan0C/owlr-ai" target="_blank" rel="noopener noreferrer">owlr-ai</a>
+        is a Rust command-line tool with a VS Code extension. Four merged pull requests, each
+        checked against the source:
+      </p>
+      <ul>
+        <li><a href="https://github.com/JJordan0C/owlr-ai/pull/88" target="_blank" rel="noopener noreferrer">#88</a>:
+            setup and version commands in the CLI reference, checked against <code>src/main.rs</code>,
+            <code>src/ui.rs</code> and the extension's status code. Rust was not installed locally, so
+            the commands were not run, and the PR says so.</li>
+        <li><a href="https://github.com/JJordan0C/owlr-ai/pull/89" target="_blank" rel="noopener noreferrer">#89</a>:
+            an npm script for the AI Blame host tests. I ran it in a real VS Code, and an invalid
+            editor path exits with an error. While testing I found that the <code>code</code> launcher
+            on the PATH does not work for this, so the docs say to use the editor program itself.</li>
+        <li><a href="https://github.com/JJordan0C/owlr-ai/pull/90" target="_blank" rel="noopener noreferrer">#90</a>:
+            links in CONTRIBUTING.md that find open starter tasks, using GitHub search filters so they stay current.</li>
+        <li><a href="https://github.com/JJordan0C/owlr-ai/pull/94" target="_blank" rel="noopener noreferrer">#94</a>:
+            an AI Blame walkthrough in the Follow guide, with each statement traced to a line of the extension's code.</li>
+      </ul>
+
+      <h2>elmo and system-design-mastery</h2>
+      <ul>
+        <li><a href="https://github.com/elmohq/elmo/pull/1400" target="_blank" rel="noopener noreferrer">elmo #1400</a>:
+            an error message that chose &ldquo;hour&rdquo; or &ldquo;hours&rdquo; with an inline
+            ternary moved into plural messages in the project's translation system, with the same
+            wording and rounding. Lint, type check and tests need Node 24, which I did not have
+            locally, so the PR says they were not run and the project's CI covers them.</li>
+        <li><a href="https://github.com/mannietech15/system-design-mastery/pull/171" target="_blank" rel="noopener noreferrer">system-design-mastery #171</a>
+            and <a href="https://github.com/mannietech15/system-design-mastery/pull/172" target="_blank" rel="noopener noreferrer">#172</a>:
+            the consistent-hashing and Bloom-filter chapters now reject a count that is not a whole
+            number (1.5, NaN, or <code>True</code>, which Python would quietly treat as 1), each with
+            a test. All the project's checks passed locally.</li>
+      </ul>
+
+      <h2>How I approach a contribution</h2>
+      <ul>
+        <li>Read the project's contributing rules and any AI policy before starting.</li>
+        <li>Prefer problems found by reading the code, and small changes that fix one thing.</li>
+        <li>Write a check that fails before the fix and passes after, then try the change in the real program.</li>
+        <li>Say in the pull request what was not tested.</li>
+      </ul>
+
+      <h2>In review</h2>
+      <p>
+        Open as of 23 Dec 2026: two more VLC fork fixes
+        (<a href="https://github.com/KuchiSofts/vlc-redesign/pull/392" target="_blank" rel="noopener noreferrer">#392</a>,
+        <a href="https://github.com/KuchiSofts/vlc-redesign/pull/393" target="_blank" rel="noopener noreferrer">#393</a>),
+        and theme and link fixes in
+        <a href="https://github.com/AlgoUniversity-Elevate/AlgoQuest/pull/440" target="_blank" rel="noopener noreferrer">AlgoQuest</a> and the UK government's
+        <a href="https://github.com/alphagov/guide-to-wcag/pull/240" target="_blank" rel="noopener noreferrer">guide-to-wcag</a>.
+      </p>
+    </div>
+
+    <div class="writeup-cta">
+      <div class="writeup-cta-text">
+        <b>GitHub profile</b>
+        <span>All pull requests, with the code and the discussion</span>
+      </div>
+      <a href="https://github.com/Y-Harsha-Vardhan" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="logo-github"></ion-icon>
+        Open profile
+      </a>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="../js/writeup.js" defer></script>
+</body>
+
+</html>

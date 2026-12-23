@@ -62,7 +62,7 @@ Production freight-forwarding CRM for a Mumbai logistics firm. Paid freelance en
 
 ### 4. [Pseudorandom Error-Correcting Codes (Research)](https://y-harsha-vardhan.github.io/assets/writeups/theoretical-cryptography.html)
 
-BTP/RnD research (Jun–Nov 2026) under Prof. Sruthi Sekar on pseudorandom codes — security notions, CPA-to-CCA lifting with hinting PRGs, and LLM watermarking. Report and slides are on the site. Grew out of the [CS409 labs](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs), where I later served as TA.
+RnD research (Jun–Nov 2026) under Prof. Sruthi Sekar on pseudorandom codes — security notions, CPA-to-CCA lifting with hinting PRGs, and LLM watermarking. Report and slides are on the site. Grew out of the [CS409 labs](https://github.com/Y-Harsha-Vardhan/Sem-3/tree/main/CS409-Cryptography/Labs), where I later served as TA.
 
 ---
 
