@@ -1435,3 +1435,22 @@ a.oss-feature:hover .oss-pr ion-icon { transform: translateX(3px); }
 .tline-badge { color: var(--blue-bright); background: rgba(104,152,224,.12); border-color: rgba(104,152,224,.32); }
 .footer-tagline { max-width: 44ch; }
 @media (max-width: 760px) { .resume-tab span { display: inline; } .resume-tab { padding: 9px 16px; gap: 8px; } }
+@media (max-width: 760px) {
+  .filter-list { width: 100%; border-radius: 22px; gap: 4px; padding: 5px; justify-content: flex-start; }
+  .filter-btn { padding: 8px 13px; font-size: 13px; border-radius: 16px; }
+}
+
+/* ---------- Mobile polish ---------- */
+.report-meta { flex-wrap: wrap; row-gap: 2px; }
+.report-meta time { white-space: nowrap; }
+@media (max-width: 760px) {
+  .section { padding-top: 44px; padding-bottom: 44px; }
+  .section-head { margin-bottom: 32px; }
+  .hero { padding-bottom: 48px; }
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 28px; }
+  .hero-ctas > *, .hero-ctas .resume-menu > .btn { width: 100%; justify-content: center; }
+  .report-meta i { display: none; }
+  .report-meta { column-gap: 12px; }
+  .contact-panel a[href^="mailto:"] { overflow-wrap: normal; }
+}
+.project-metric { max-width: 100%; white-space: normal; }
