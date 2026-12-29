@@ -6,7 +6,7 @@
   <style>html{background-color:#0a0d12;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Merged open-source pull requests by Harsha Vardhan: Live TV replay fixes and Linux build docs for a VLC 4 fork, docs and tests for owlr-ai, an i18n fix for elmo, and input validation for system-design-mastery." />
+  <meta name="description" content="Merged open-source pull requests by Harsha Vardhan: fixes for a VLC 4 fork, the enola code analyzer, the DockSec Docker scanner and the OfinTech desk, plus docs and tests for owlr-ai and smaller fixes elsewhere." />
   <meta name="theme-color" content="#0a0d12" />
   <meta name="color-scheme" content="dark" />
 
@@ -43,8 +43,8 @@
     <span class="writeup-eyebrow">Open source · Dec 2026</span>
     <h1>Open-source contributions</h1>
     <p class="writeup-lede">
-      Nine merged pull requests in four public projects, from a C++ fix in a VLC 4 fork to
-      documentation, tests and input checks in Rust, TypeScript and Python projects. In each
+      Nineteen merged pull requests in eight public projects, from C++ fixes in a VLC 4 fork to
+      bug fixes in Go, Python and TypeScript tools, plus documentation and tests. In each
       one I read the existing code first, kept the change small, and wrote down what I had and
       had not tested.
     </p>
@@ -52,11 +52,11 @@
       <dt>Profile</dt>
       <dd><a href="https://github.com/Y-Harsha-Vardhan" target="_blank" rel="noopener noreferrer">github.com/Y-Harsha-Vardhan</a></dd>
       <dt>Merged</dt>
-      <dd>9 pull requests in 4 projects, 18&ndash;23 Dec 2026</dd>
+      <dd>19 pull requests in 8 projects, 18&ndash;28 Dec 2026</dd>
       <dt>Languages</dt>
-      <dd>C++, Rust, TypeScript, Python, Markdown</dd>
+      <dd>C++, Go, Python, Rust, TypeScript, JavaScript, Markdown</dd>
       <dt>Status</dt>
-      <dd>As of 23 Dec 2026. Open pull requests are listed at the end.</dd>
+      <dd>As of 29 Dec 2026. Open pull requests are listed at the end.</dd>
     </dl>
 
     <div class="writeup-body">
@@ -82,6 +82,29 @@
         <li><strong>Not tested:</strong> a real provider's archive.</li>
         <li><strong>Outcome:</strong> the maintainer called it &ldquo;a good catch&rdquo;, found the same
             bug in their Android and Samsung TV apps, and said they are fixing it there too, with credit.</li>
+      </ul>
+      <h3><a href="https://github.com/KuchiSofts/vlc-redesign/pull/392" target="_blank" rel="noopener noreferrer">#392</a> &middot; A second spelling of the replay setting (merged 23 Dec)</h3>
+      <ul>
+        <li><strong>Problem:</strong> some providers write <code>catchup-type="append"</code> instead of
+            <code>catchup="append"</code>. The app knew the second spelling in one place but not in
+            another, so it dropped the channel's address and the replay failed with &ldquo;Your media can't be opened&rdquo;.</li>
+        <li><strong>Fix:</strong> both spellings are treated the same, and a channel's own setting wins
+            over the playlist's general one, as in Kodi.</li>
+        <li><strong>Tested:</strong> a new test, a comparison over 60,000 playlist combinations (results
+            changed only where <code>catchup-type</code> was used), and a replay in the real app.</li>
+        <li><strong>Outcome:</strong> the maintainer added one improvement on top, so playlists that give a complete replay address keep working.</li>
+      </ul>
+      <h3><a href="https://github.com/KuchiSofts/vlc-redesign/pull/393" target="_blank" rel="noopener noreferrer">#393</a> &middot; Subtitle preview on the seek bar (merged 23 Dec)</h3>
+      <ul>
+        <li><strong>Problem:</strong> MicroDVD subtitle files count video frames and can state a frame rate
+            such as <code>23.976</code>. Where the system language uses a decimal comma (German, French,
+            Polish), the app could not read it and assumed 25, so the preview one hour in was about
+            two and a half minutes off.</li>
+        <li><strong>Fix:</strong> the frame rate is read the same way in every language.</li>
+        <li><strong>Tested:</strong> a new test, 438 sample files plus 20,000 generated ones, the project's
+            full test suite, and the real app in German, French, Polish and English.</li>
+        <li><strong>Not tested:</strong> the app itself on Windows and macOS; the project's checks built it there.</li>
+        <li><strong>Outcome:</strong> &ldquo;nice find&rdquo;; the maintainer also added German to their automatic checks.</li>
       </ul>
       <h3><a href="https://github.com/KuchiSofts/vlc-redesign/pull/390" target="_blank" rel="noopener noreferrer">#390</a> &middot; Linux build guide (merged 22 Dec)</h3>
       <p>
@@ -128,6 +151,54 @@
             a test. All the project's checks passed locally.</li>
       </ul>
 
+      <h2>enola: a Go code analyzer</h2>
+      <p>
+        <a href="https://github.com/enola-labs/enola" target="_blank" rel="noopener noreferrer">enola</a>
+        reads source code and maps its routes and calls. Four merged pull requests, each with a test that
+        fails before the fix and a before-and-after run on a real repository:
+      </p>
+      <ul>
+        <li><a href="https://github.com/enola-labs/enola/pull/884" target="_blank" rel="noopener noreferrer">#884</a>:
+            a call like <code>axios.get("https://&hellip;")</code> with a full address produced no route.
+            It is now read as an external call. A test file went from 2 routes to 5, and a real project from 0 to 1.</li>
+        <li><a href="https://github.com/enola-labs/enola/pull/887" target="_blank" rel="noopener noreferrer">#887</a>:
+            a helper built on an axios instance lost the instance's base address, or ignored a base kept in an imported constant.
+            The helper now gets the whole base, and a request that really goes to an outside host is labelled that way.</li>
+        <li><a href="https://github.com/enola-labs/enola/pull/896" target="_blank" rel="noopener noreferrer">#896</a>:
+            in Java, <code>map</code> and <code>flatMap</code> on an RxJava value that holds one item were counted as a loop,
+            which gave false &ldquo;call in a loop&rdquo; findings. After two review rounds the rule became
+            &ldquo;a loop unless there is evidence of one value&rdquo;. On a real Android project it removed the
+            maintainer's five false findings and kept the real ones. The squash also carried an earlier
+            Retrofit fix of mine (#892), which the maintainer then closed.</li>
+        <li><a href="https://github.com/enola-labs/enola/pull/898" target="_blank" rel="noopener noreferrer">#898</a>:
+            two loops that #896 had lost, found while checking it. I filed the issue (#897) first, agreed the scope with the maintainer,
+            and the PR says which third case it does not cover. The maintainer reran six repositories and found no other change.</li>
+      </ul>
+
+      <h2>DockSec: a Docker security scanner</h2>
+      <ul>
+        <li><a href="https://github.com/OWASP/DockSec/pull/373" target="_blank" rel="noopener noreferrer">#373</a>:
+            <code>--fix</code> added a placeholder <code>HEALTHCHECK</code> that only tested that process 1 exists,
+            and the next scan then counted the problem as resolved. It is no longer applied automatically and
+            shows up as an item to review. Four tests, the docs and the changelog; the full suite passed.</li>
+        <li><a href="https://github.com/OWASP/DockSec/pull/390" target="_blank" rel="noopener noreferrer">#390</a>:
+            when scanning a compose file with several images, package fix commands were merged across images, so one
+            image was told the other's version. Commands are now grouped per image and labelled. I checked it with
+            Trivy on two real Alpine images: before, both got the same version; after, each got its own.</li>
+      </ul>
+
+      <h2>OfinTech Desk and contributor-magnet</h2>
+      <ul>
+        <li><a href="https://github.com/OfinTech/ofinTech-Desk/pull/287" target="_blank" rel="noopener noreferrer">OfinTech #287</a>:
+            new <code>agent sign</code> and <code>agent verify</code> commands (Python) to sign and check agent files.
+            Sign refuses key files other users can read, and never prints the private key. A reviewer found that a
+            key beginning with <code>-</code> was read as an option (about 1 in 64 keys), which made a test flaky; I switched
+            the docs and tests to <code>--publisher-key=&lt;key&gt;</code> and added a test for it. The permission check is skipped on Windows.</li>
+        <li><a href="https://github.com/Priyanshu-byte-coder/contributor-magnet/pull/29" target="_blank" rel="noopener noreferrer">contributor-magnet #29</a>:
+            a test that fails when a bot workflow drifts from its template, plus syncing the copies that had
+            already drifted. The maintainer credited it in the 1.4.0 release notes.</li>
+      </ul>
+
       <h2>How I approach a contribution</h2>
       <ul>
         <li>Read the project's contributing rules and any AI policy before starting.</li>
@@ -138,12 +209,12 @@
 
       <h2>In review</h2>
       <p>
-        Open as of 23 Dec 2026: two more VLC fork fixes
-        (<a href="https://github.com/KuchiSofts/vlc-redesign/pull/392" target="_blank" rel="noopener noreferrer">#392</a>,
-        <a href="https://github.com/KuchiSofts/vlc-redesign/pull/393" target="_blank" rel="noopener noreferrer">#393</a>),
-        and theme and link fixes in
-        <a href="https://github.com/AlgoUniversity-Elevate/AlgoQuest/pull/440" target="_blank" rel="noopener noreferrer">AlgoQuest</a> and the UK government's
-        <a href="https://github.com/alphagov/guide-to-wcag/pull/240" target="_blank" rel="noopener noreferrer">guide-to-wcag</a>.
+        Open as of 29 Dec 2026:
+        <a href="https://github.com/AlgoUniversity-Elevate/AlgoQuest/pull/440" target="_blank" rel="noopener noreferrer">AlgoQuest #440</a>
+        and <a href="https://github.com/AlgoUniversity-Elevate/AlgoQuest/pull/442" target="_blank" rel="noopener noreferrer">#442</a> (theme fixes),
+        <a href="https://github.com/alphagov/guide-to-wcag/pull/240" target="_blank" rel="noopener noreferrer">guide-to-wcag #240</a> (a broken link in the UK government's guide),
+        <a href="https://github.com/skillshield-hq/skillshield/pull/442" target="_blank" rel="noopener noreferrer">skillshield #442</a> (finding what a Python script can do),
+        and <a href="https://github.com/OfinTech/ofinTech-Desk/pull/319" target="_blank" rel="noopener noreferrer">OfinTech #319</a> (fall back to a second model when a provider is down).
       </p>
     </div>
 
