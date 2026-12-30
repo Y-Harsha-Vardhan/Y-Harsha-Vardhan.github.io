@@ -15,7 +15,7 @@ I'm a third-year CS undergrad (Honours) at IIT Bombay. The site covers my projec
   - Graph routing
 - **Two resume tracks**, SWE and Quant, as PDFs in `assets/resumes/`.
 - **Course and project reports** as PDFs in `assets/reports/`.
-- **Competitive programming stats** pulled live from the Codeforces API (handle `limitless__`), with a cached fallback.
+- **Competitive programming stats** pulled live from the Codeforces API (handle `Rubberman`), with a cached fallback.
 - **Contact form** that posts to Formspree.
 
 ## Tech
@@ -66,7 +66,7 @@ python3 -m http.server 8000
 ## Contact
 
 - GitHub: https://github.com/Y-Harsha-Vardhan
-- Codeforces: https://codeforces.com/profile/limitless__
+- Codeforces: https://codeforces.com/profile/Rubberman
 - Email and the contact form are on the [site](https://y-harsha-vardhan.github.io/#contact).
 
 ## License

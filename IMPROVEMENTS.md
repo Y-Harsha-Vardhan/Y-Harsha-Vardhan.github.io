@@ -2,7 +2,7 @@
 
 A working document for closing the gap between *polished container* (where the site is now) and *content worth shortlisting* (where a recruiter would advance you). Cross items off as you ship them; new gaps surfaced during work go in as new tiers.
 
-**Current state (Dec 4, 2026; plan last re-prioritised Jul 11, 2026).** 8 cards in the project grid, live Freight CRM engagement with a recommendation letter, third-year at IIT Bombay Honours-in-CS track, Codeforces `limitless__`, JEE Advanced AIR 170. The visual layer, writeups, résumé download, and now a GitHub profile README that mirrors the site — done. The last portfolio pass added hard-number chips to Chess (`Beat 1500 Lichess · 63/63 puzzles`) and SoQ (`Top 10 SoQ '25 · Sharpe 3.60`), added Freight CRM as an Experience card with an Honours-in-CS badge on Education, and expanded the Skills groups to match what the master DB and the Freight CRM stack actually confirm. Remaining work is overwhelmingly **content**, not styling.
+**Current state (Dec 4, 2026; plan last re-prioritised Jul 11, 2026).** 8 cards in the project grid, live Freight CRM engagement with a recommendation letter, third-year at IIT Bombay Honours-in-CS track, Codeforces `Rubberman`, JEE Advanced AIR 170. The visual layer, writeups, résumé download, and now a GitHub profile README that mirrors the site — done. The last portfolio pass added hard-number chips to Chess (`Beat 1500 Lichess · 63/63 puzzles`) and SoQ (`Top 10 SoQ '25 · Sharpe 3.60`), added Freight CRM as an Experience card with an Honours-in-CS badge on Education, and expanded the Skills groups to match what the master DB and the Freight CRM stack actually confirm. Remaining work is overwhelmingly **content**, not styling.
 
 **Recruiter lens.** Recruiters spend 20–40s per portfolio. The scan pattern: hero → status pill → project cards (metric chips first) → résumé PDF → LinkedIn. What they're looking for in that pass: (1) can I place them in a bucket (SWE / Quant / Research), (2) is there a hard number I can quote to a hiring manager, (3) is there anyone else vouching for them. Items below are ordered by how directly they answer those three questions.
 
@@ -149,7 +149,7 @@ Pick the strongest report (Graph Routing or Quant), convert the PDF into a long-
 **Impact:** small — but staleness is a signal.
 
 #### D6 · Codeforces climb  `[USER]`
-**Why:** A jump from Specialist to 1600+ Expert would do more for quant prospects than anything else on this list. The `limitless__` handle is already surfaced in the Highlights bento and the profile README. If the rating moves, everything else on the page compounds with it.
+**Why:** A jump from Specialist to 1600+ Expert would do more for quant prospects than anything else on this list. The `Rubberman` handle is already surfaced in the Highlights bento and the profile README. If the rating moves, everything else on the page compounds with it.
 **Effort:** ongoing.
 **Impact:** large for quant recruiting specifically.
 
