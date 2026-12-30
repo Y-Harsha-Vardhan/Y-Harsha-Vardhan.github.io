@@ -1191,6 +1191,8 @@ li.stat-cf:hover {
   transition: background .18s ease, border-color .18s ease, transform .18s ease, color .18s ease, box-shadow .18s ease;
   cursor: pointer;
 }
+.preview-btn[hidden] { display: none; }
+[data-preview-play] { flex-basis: 100%; }
 .preview-btn ion-icon { font-size: 14px; flex-shrink: 0; }
 .preview-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .preview-btn--primary {

@@ -6,7 +6,7 @@
   <style>html{background-color:#0a0d12;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Strategos: a C++ chess engine combining a Polyglot opening book with alpha-beta search, transposition tables, and phase-aware evaluation." />
+  <meta name="description" content="Strategos: a C++ chess engine you can play in your browser, with alpha-beta search, a transposition table, phase-aware evaluation and an opening book." />
   <meta name="theme-color" content="#0a0d12" />
   <meta name="color-scheme" content="dark" />
 
@@ -43,19 +43,22 @@
     <span class="writeup-eyebrow">Summer of Code · Queen's Gambit</span>
     <h1>Strategos: AI Chess Engine</h1>
     <p class="writeup-lede">
-      A C++ chess engine that plays full games through a CLI. It pulls from a Polyglot
-      opening book for the first ~25 moves, then hands off to an alpha-beta search with a
-      transposition table and phase-aware evaluation for the middlegame and endgame.
+      A C++ chess engine you can <a href="../../strategos/">play in your browser</a>. It
+      opens from a Polyglot book, then hands off to an alpha-beta search with a
+      transposition table and phase-aware evaluation. It also plays on Lichess and from
+      the command line.
     </p>
     <dl class="writeup-spec">
       <dt>Timeline</dt>
-      <dd>Jun – Jul 2025 · Summer of Code (Queen's Gambit track)</dd>
+      <dd>Jun – Jul 2025 · Summer of Code (Queen's Gambit track); engine redesigned Dec 2026</dd>
       <dt>Type</dt>
       <dd>Self project</dd>
       <dt>Language</dt>
-      <dd>C++17</dd>
+      <dd>C++17, compiled to WebAssembly for the browser</dd>
       <dt>Search</dt>
-      <dd>Iterative deepening · alpha-beta · transposition table · MVV-LVA</dd>
+      <dd>Iterative deepening · alpha-beta · quiescence · null-move pruning · late move reductions · transposition table</dd>
+      <dt>Results</dt>
+      <dd>Won 5 of 5 rated games against Lichess bots rated 1400–1599 · 63/63 test puzzles</dd>
       <dt>Built on</dt>
       <dd><code>disservin/chess-library</code> v0.6.51 (bitboards, magic-bitboard sliders, FEN, movegen)</dd>
       <dt>Repo</dt>
@@ -81,9 +84,24 @@
       <h2>How it picks a move</h2>
       <p>
         The engine runs <strong>iterative deepening</strong> with alpha-beta pruning,
-        escalating from depth 1 up to a hard cap of 32. The time budget is 15 seconds for
-        the first move out of the opening book and 8 seconds thereafter, so the engine
-        always returns a legal move even if a deeper search gets cut off.
+        looking one move ahead, then two, then three, until its time is up. If a depth is cut
+        off, it plays the move from the last one it finished, so it always has a legal move.
+      </p>
+      <p>
+        Three techniques decide where that time goes:
+      </p>
+      <ul>
+        <li><strong>Quiescence search</strong> keeps following captures at the end of a
+            line, so the engine doesn't count a piece as won when it can be taken back.</li>
+        <li><strong>Null-move pruning</strong> drops a line when a side would still be too
+            well off after skipping its turn. It is switched off in positions where passing
+            would be an advantage (zugzwang).</li>
+        <li><strong>Late move reductions</strong> search moves that are unlikely to be best
+            less deeply, and look again only if one turns out better than expected.</li>
+      </ul>
+      <p>
+        On a game clock, it doesn't start a depth it probably can't finish, and it can go
+        over a move's normal share to finish one already under way.
       </p>
       <p>
         Move ordering is the main factor in how much pruning alpha-beta actually achieves.
@@ -91,7 +109,7 @@
       </p>
       <ul>
         <li><strong>Hash move:</strong> the best move from the transposition table for this
-            position, if one exists (score <code>10000</code>).</li>
+            position, if one exists.</li>
         <li><strong>Captures</strong>, ranked by <strong>MVV-LVA</strong> (most-valuable-victim,
             least-valuable-attacker), so a pawn taking a queen is searched before a queen
             taking a pawn.</li>
@@ -103,10 +121,10 @@
       <h2>Evaluation</h2>
       <p>
         The evaluator combines weighted material (Pawn 100, Knight 300, Bishop 320, Rook
-        500, Queen 900) with <strong>piece-square tables</strong> that reward strong squares
-        per piece type. The <em>king</em> has two separate tables: one for the middlegame
-        (tucked away from the centre) and one for the endgame (marching toward the centre).
-        Switching between them based on remaining material noticeably improves endgame play.
+        500, Queen 900) with bonuses for strong squares per piece type. Every value has a
+        middlegame and an endgame version, blended by how much material is left. The
+        <em>king</em> changes most: tucked away from the centre early on, marching toward it
+        in the endgame.
       </p>
 
       <h2>Transposition table</h2>
@@ -119,33 +137,50 @@
 
       <h2>Opening book</h2>
       <p>
-        For the first few dozen moves, the engine reads from <code>Titans.bin</code>, a
-        Polyglot binary book with 12 bytes per entry (Zobrist key, encoded move, weight,
-        and learn data). The engine computes the key, binary-searches the book, and plays
-        the move if a match exists, saving search time in well-known openings.
+        In known openings, the engine reads from <code>Titans.bin</code>, a Polyglot binary
+        book with 16 bytes per entry (Zobrist key, encoded move, weight, and learn data). It
+        computes the key, binary-searches the book, and plays a move from it if the position
+        is there, saving search time.
       </p>
 
       <h2>Draws and dead positions</h2>
       <p>
-        Repetition (<code>board.isRepetition(2)</code>), the 50-move rule
-        (<code>board.isHalfMoveDraw()</code>), and insufficient-material detection all return
-        a score of 0. This keeps the engine out of drawn positions that might otherwise look
+        Repetition, the 50-move rule and insufficient material all return a score of 0. This keeps the engine out of drawn positions that might otherwise look
         winning when ahead in material.
+      </p>
+
+      <h2>Checking that it got stronger</h2>
+      <p>
+        A change to the engine only stays if the new version beats the old one in matches of
+        200 or more games, played from paired openings. Quiescence search, null-move pruning, late
+        move reductions and the clock rule all passed. Bonuses for passed pawns and open
+        files didn't, so I removed them.
+      </p>
+
+      <h2>In the browser</h2>
+      <p>
+        The same C++ code compiles to WebAssembly and runs in a background thread on the
+        visitor's own device, so there is no server. The page shows each search depth as the
+        engine finishes it, and works offline after the first visit.
       </p>
 
       <h2>Takeaway</h2>
       <p>
         Most of the engineering effort went into <em>not searching</em>: opening books,
-        transposition reuse, move ordering, and draw detection. The alpha-beta core itself
+        transposition reuse, move ordering, and pruning. The alpha-beta core itself
         is short; everything around it is what makes it playable in real time.
       </p>
     </div>
 
     <div class="writeup-cta">
       <div class="writeup-cta-text">
-        <b>Source &amp; build instructions</b>
-        <span>Engine, opening book, and FEN support</span>
+        <b>Play Strategos</b>
+        <span>In your browser, nothing to install</span>
       </div>
+      <a href="../../strategos/">
+        <ion-icon name="play-outline"></ion-icon>
+        Play it
+      </a>
       <a href="https://github.com/Y-Harsha-Vardhan/AI-Chess-Bot" target="_blank" rel="noopener noreferrer">
         <ion-icon name="logo-github"></ion-icon>
         View on GitHub

@@ -391,6 +391,7 @@ if (updatedEl) {
   const summaryEl = pop.querySelector('[data-preview-summary]');
   const writeupEl = pop.querySelector('[data-preview-writeup]');
   const sourceEl  = pop.querySelector('[data-preview-source]');
+  const playEl    = pop.querySelector('[data-preview-play]');
   const closeBtn  = pop.querySelector('[data-preview-close]');
   const arrowEl   = pop.querySelector('.preview-arrow');
 
@@ -454,6 +455,11 @@ if (updatedEl) {
     summaryEl.textContent = summary;
     writeupEl.setAttribute('href', writeup);
     sourceEl.setAttribute('href', source);
+    // Only projects with a playable page get this button, and it takes the lead
+    playEl.hidden = !card.dataset.play;
+    if (card.dataset.play) playEl.setAttribute('href', card.dataset.play);
+    writeupEl.classList.toggle('preview-btn--primary', playEl.hidden);
+    writeupEl.classList.toggle('preview-btn--ghost', !playEl.hidden);
 
     // Place off-screen first to measure without flicker
     pop.style.left = '-9999px';
