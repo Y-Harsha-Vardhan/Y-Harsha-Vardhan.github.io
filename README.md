@@ -44,6 +44,8 @@ assets/
 profile/README.md     source for my GitHub profile README
 tools/
   add_resume_header.py  adds the IIT Bombay header block to resume PDFs
+  update_prs.py         refreshes the open-source PR counts and lists
+  pr_notes.json         short descriptions for PRs in those lists
 IMPROVEMENTS.md       action plan and status of remaining site work
 ```
 
@@ -59,6 +61,7 @@ python3 -m http.server 8000
 ## Updating content
 
 - **Projects:** edit the card in `index.html` (its `data-summary` attribute is the popover text) and the matching page in `assets/writeups/`.
+- **Open-source PRs:** `.github/workflows/update-prs.yml` checks for PR changes every Monday and runs `tools/update_prs.py` only if there are any. It commits the result, so pull before editing. New merged PRs appear under "Recently merged" in `assets/writeups/open-source.html` until you write them up there by hand. Don't edit between the `oss:` markers; set a PR's description in `tools/pr_notes.json` instead.
 - **Resumes:** replace `assets/resumes/SOFTWARE.pdf` or `assets/resumes/QUANT.pdf`. The links in the hero and the Resume section point to these filenames.
 - **Resume header tool:** `tools/add_resume_header.py` needs PyMuPDF (`pip install pymupdf`). Its input and output folders are hard-coded near the top of the script, so edit them for your machine.
 - **Roadmap:** `IMPROVEMENTS.md` lists what's left to do, who does each item, and in what order.

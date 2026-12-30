@@ -1,0 +1,52 @@
+name: Update open-source PRs
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays, 08:47 IST
+  workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: Accept a lower merged count (a project was deleted or made private)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit the refreshed pages
+  pages: write # ask Pages to rebuild
+
+concurrency:
+  group: update-prs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check whether any PR changed
+        id: check
+        run: |
+          result=$(python3 tools/update_prs.py --check $DROP)
+          echo "$result"
+          if grep -q "^would update" <<< "$result"; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      # everything below is skipped when nothing changed
+      - name: Update the pages
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          python3 tools/test_update_prs.py
+          python3 tools/update_prs.py $DROP
+      - name: Commit and publish
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update open-source PR list"
+          git push
+          # pushes made with the workflow's own token do not start a Pages build
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
