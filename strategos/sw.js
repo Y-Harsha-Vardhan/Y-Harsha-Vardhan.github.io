@@ -2,7 +2,7 @@
 // VERSION, so every change to the page makes a new copy. A new copy takes over
 // once all open tabs of the old one are closed, so versions never mix.
 
-const CACHE = "strategos-ec61380d5643";
+const CACHE = "strategos-11b40ffc7be1";
 const FILES = ["./", "index.html", "style.css", "clock.js", "app.js", "worker.js", "strategos.js", "strategos.wasm",
   "Titans.bin", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 

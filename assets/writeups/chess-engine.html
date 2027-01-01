@@ -50,15 +50,15 @@
     </p>
     <dl class="writeup-spec">
       <dt>Timeline</dt>
-      <dd>Jun – Jul 2025 · Summer of Code (Queen's Gambit track); engine redesigned Dec 2026</dd>
+      <dd>Jun – Jul 2025 · Summer of Code (Queen's Gambit track); engine redesigned Dec 2026 – Jan 2027</dd>
       <dt>Type</dt>
       <dd>Self project</dd>
       <dt>Language</dt>
       <dd>C++17, compiled to WebAssembly for the browser</dd>
       <dt>Search</dt>
-      <dd>Iterative deepening · alpha-beta · quiescence · null-move pruning · late move reductions · transposition table</dd>
+      <dd>Iterative deepening · alpha-beta · quiescence · null-move pruning · late move reductions · futility pruning · transposition table</dd>
       <dt>Results</dt>
-      <dd>8 wins, 1 draw, 1 loss in rated games against Lichess bots rated 1800–1999 · 63/63 test puzzles</dd>
+      <dd>8 wins, 1 draw, 1 loss in rated games against Lichess bots rated 2000–2199 · 62/63 test puzzles</dd>
       <dt>Built on</dt>
       <dd><code>disservin/chess-library</code> v0.6.51 (bitboards, magic-bitboard sliders, FEN, movegen)</dd>
       <dt>Repo</dt>
@@ -85,10 +85,10 @@
       <p>
         The engine runs <strong>iterative deepening</strong> with alpha-beta pruning,
         looking one move ahead, then two, then three, until its time is up. If a depth is cut
-        off, it plays the move from the last one it finished, so it always has a legal move.
+        off, it plays the best move found so far, so it always has a legal move.
       </p>
       <p>
-        Three techniques decide where that time goes:
+        Four techniques decide where that time goes:
       </p>
       <ul>
         <li><strong>Quiescence search</strong> keeps following captures at the end of a
@@ -98,6 +98,8 @@
             would be an advantage (zugzwang).</li>
         <li><strong>Late move reductions</strong> search moves that are unlikely to be best
             less deeply, and look again only if one turns out better than expected.</li>
+        <li><strong>Futility pruning</strong> skips quiet moves near the end of a line when the
+            side is too far behind for them to matter, but never a check.</li>
       </ul>
       <p>
         On a game clock, it doesn't start a depth it probably can't finish, and it can go
@@ -115,7 +117,8 @@
             taking a pawn.</li>
         <li><strong>Killer moves:</strong> two slots per ply holding moves that recently
             caused a beta-cutoff at a sibling node.</li>
-        <li>Everything else, in generation order.</li>
+        <li><strong>Quiet moves</strong>, ranked by how often they have caused cutoffs before.</li>
+        <li><strong>Losing captures</strong>, which give up more than they win, come last.</li>
       </ul>
 
       <h2>Evaluation</h2>
@@ -125,6 +128,12 @@
         middlegame and an endgame version, blended by how much material is left. The
         <em>king</em> changes most: tucked away from the centre early on, marching toward it
         in the endgame.
+      </p>
+      <p>
+        It also scores king safety, passed pawns, pawn structure and how freely each piece can
+        move. I didn't pick those numbers by hand: the engine played 180,000 fast games against
+        itself, and a tuner adjusted about 400 values until they best predicted who won, using
+        two million positions from those games.
       </p>
 
       <h2>Transposition table</h2>
@@ -152,9 +161,13 @@
       <h2>Checking that it got stronger</h2>
       <p>
         A change to the engine only stays if the new version beats the old one in matches of
-        200 or more games, played from paired openings. Quiescence search, null-move pruning, late
-        move reductions and the clock rule all passed. Bonuses for passed pawns and open
-        files didn't, so I removed them.
+        200 or more games, played from paired openings. Of ten search ideas tested together, six
+        stayed. Bonuses for passed pawns failed with numbers I picked by hand, then passed once
+        they were tuned.
+      </p>
+      <p>
+        On Lichess, ten games each against bots rated 2000–2199, the first version scored 2/10,
+        the one with the better search 7/10, and the one with the tuned evaluation 8.5/10.
       </p>
 
       <h2>In the browser</h2>
