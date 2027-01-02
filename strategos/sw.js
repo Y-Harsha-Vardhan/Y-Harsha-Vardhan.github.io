@@ -2,8 +2,9 @@
 // VERSION, so every change to the page makes a new copy. A new copy takes over
 // once all open tabs of the old one are closed, so versions never mix.
 
-const CACHE = "strategos-11b40ffc7be1";
+const CACHE = "strategos-12c515ed83a1";
 const FILES = ["./", "index.html", "style.css", "clock.js", "app.js", "worker.js", "strategos.js", "strategos.wasm",
+  "strategos-basic.js", "strategos-basic.wasm",
   "Titans.bin", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (event) => {

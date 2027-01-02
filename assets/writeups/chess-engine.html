@@ -6,7 +6,7 @@
   <style>html{background-color:#0a0d12;color-scheme:dark}body{margin:0}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Strategos: a C++ chess engine you can play in your browser, with alpha-beta search, a transposition table, phase-aware evaluation and an opening book." />
+  <meta name="description" content="Strategos: a C++ chess engine you can play in your browser, with alpha-beta search, a transposition table, a neural network evaluation and an opening book." />
   <meta name="theme-color" content="#0a0d12" />
   <meta name="color-scheme" content="dark" />
 
@@ -45,8 +45,8 @@
     <p class="writeup-lede">
       A C++ chess engine you can <a href="../../strategos/">play in your browser</a>. It
       opens from a Polyglot book, then hands off to an alpha-beta search with a
-      transposition table and phase-aware evaluation. It also plays on Lichess and from
-      the command line.
+      transposition table and a small neural network that learned from its own games. It also
+      plays on Lichess and from the command line.
     </p>
     <dl class="writeup-spec">
       <dt>Timeline</dt>
@@ -56,9 +56,11 @@
       <dt>Language</dt>
       <dd>C++17, compiled to WebAssembly for the browser</dd>
       <dt>Search</dt>
-      <dd>Iterative deepening · alpha-beta · quiescence · null-move pruning · late move reductions · futility pruning · transposition table</dd>
+      <dd>Iterative deepening · alpha-beta · quiescence · null-move pruning · late move reductions · futility pruning · singular extensions · transposition table</dd>
+      <dt>Evaluation</dt>
+      <dd>Neural network (768 → 128 × 2 → 1), trained on 36 million self-play positions</dd>
       <dt>Results</dt>
-      <dd>8 wins, 1 draw, 1 loss in rated games against Lichess bots rated 2000–2199 · 62/63 test puzzles</dd>
+      <dd>35 wins, 14 draws, 1 loss in rated games against Lichess bots rated 2200–2499 · 63/63 test puzzles</dd>
       <dt>Built on</dt>
       <dd><code>disservin/chess-library</code> v0.6.51 (bitboards, magic-bitboard sliders, FEN, movegen)</dd>
       <dt>Repo</dt>
@@ -88,7 +90,7 @@
         off, it plays the best move found so far, so it always has a legal move.
       </p>
       <p>
-        Four techniques decide where that time goes:
+        Five techniques decide where that time goes:
       </p>
       <ul>
         <li><strong>Quiescence search</strong> keeps following captures at the end of a
@@ -100,6 +102,8 @@
             less deeply, and look again only if one turns out better than expected.</li>
         <li><strong>Futility pruning</strong> skips quiet moves near the end of a line when the
             side is too far behind for them to matter, but never a check.</li>
+        <li><strong>Singular extensions</strong> look one move deeper when only one move holds
+            the position together.</li>
       </ul>
       <p>
         On a game clock, it doesn't start a depth it probably can't finish, and it can go
@@ -117,23 +121,28 @@
             taking a pawn.</li>
         <li><strong>Killer moves:</strong> two slots per ply holding moves that recently
             caused a beta-cutoff at a sibling node.</li>
-        <li><strong>Quiet moves</strong>, ranked by how often they have caused cutoffs before.</li>
+        <li><strong>Quiet moves</strong>, ranked by how often they have caused cutoffs before,
+            in general and as a reply to the last move.</li>
         <li><strong>Losing captures</strong>, which give up more than they win, come last.</li>
       </ul>
 
-      <h2>Evaluation</h2>
+      <h2>Evaluation: a small neural network</h2>
       <p>
-        The evaluator combines weighted material (Pawn 100, Knight 300, Bishop 320, Rook
-        500, Queen 900) with bonuses for strong squares per piece type. Every value has a
-        middlegame and an endgame version, blended by how much material is left. The
-        <em>king</em> changes most: tucked away from the centre early on, marching toward it
-        in the endgame.
+        A neural network scores each position. It has 768 inputs, one for each kind of piece on
+        each square, and 128 hidden units, worked out once from each side's point of view. A move
+        changes only a few inputs, so the engine updates the hidden layer instead of computing it
+        again. With whole-number weights, that makes it fast enough to score over a million
+        positions a second in a browser.
       </p>
       <p>
-        It also scores king safety, passed pawns, pawn structure and how freely each piece can
-        move. I didn't pick those numbers by hand: the engine played 180,000 fast games against
-        itself, and a tuner adjusted about 400 values until they best predicted who won, using
-        two million positions from those games.
+        It learned from the engine's own games. An earlier version played about 2.3 million fast
+        games against itself, and 36 million positions from them were kept, each with the
+        search's score and who won. I trained five networks that differed in size and in how much
+        they learned from each, and the matches between them picked the winner.
+      </p>
+      <p>
+        It replaced an evaluation with about 400 tuned numbers for material, king safety, passed
+        pawns and mobility, and scored 87% against it over 1,050 games.
       </p>
 
       <h2>Transposition table</h2>
@@ -162,12 +171,14 @@
       <p>
         A change to the engine only stays if the new version beats the old one in matches of
         200 or more games, played from paired openings. Of ten search ideas tested together, six
-        stayed. Bonuses for passed pawns failed with numbers I picked by hand, then passed once
-        they were tuned.
+        stayed. Once the network was in, I tested the search again: four more ideas stayed, and
+        together they scored 65% against the version without them.
       </p>
       <p>
         On Lichess, ten games each against bots rated 2000–2199, the first version scored 2/10,
-        the one with the better search 7/10, and the one with the tuned evaluation 8.5/10.
+        the one with the better search 7/10, and the one with the tuned evaluation 8.5/10. The
+        first version with the neural network then played 50 games against bots rated 2200–2499
+        and scored 42, losing once. The version on this site is a newer one with a better search.
       </p>
 
       <h2>In the browser</h2>
